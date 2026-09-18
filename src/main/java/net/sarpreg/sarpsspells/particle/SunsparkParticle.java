@@ -17,9 +17,9 @@ public class SunsparkParticle extends TextureSheetParticle {
 
 
         this.friction = .77f;
-        this.xd = xd;
+        this.xd = 0;
         this.yd = yd;
-        this.zd = zd;
+        this.zd = 0;
         this.quadSize *= 1f;
         this.scale(1.5f);
         this.lifetime = 5 + (int) (Math.random() * 15);
@@ -36,10 +36,8 @@ public class SunsparkParticle extends TextureSheetParticle {
     @Override
     public void tick() {
         super.tick();
-        float xj = (this.random.nextFloat() / 12.0F * (float) (this.random.nextBoolean() ? 1 : -1));
         float yj = (this.random.nextFloat() / 12.0F * (float) (this.random.nextBoolean() ? 1 : -1));
-        float zj = (this.random.nextFloat() / 12.0F * (float) (this.random.nextBoolean() ? 1 : -1));
-        setPos(x + xj, y + yj, z + zj);
+        setPos(x, y + yj, z);
         randomlyAnimate();
     }
 
@@ -49,7 +47,7 @@ public class SunsparkParticle extends TextureSheetParticle {
 
     @Override
     public ParticleRenderType getRenderType() {
-        return ParticleRenderType.PARTICLE_SHEET_TRANSLUCENT;
+        return ParticleRenderType.PARTICLE_SHEET_LIT;
     }
 
     @OnlyIn(Dist.CLIENT)

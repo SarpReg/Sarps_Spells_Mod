@@ -31,6 +31,8 @@ import java.util.function.Supplier;
 
 public class SunlightLanceProjectile extends AbstractMagicProjectile {
 
+    private boolean hit = false;
+
     @Override
     public void trailParticles() {
         Vec3 vec3 = this.position().subtract(getDeltaMovement());
@@ -58,7 +60,7 @@ public class SunlightLanceProjectile extends AbstractMagicProjectile {
         this.setNoGravity(false);
     }
 
-    public SunlightLanceProjectile(Level levelIn, LivingEntity shooter) {
+    public SunlightLanceProjectile(Level levelIn, LivingEntity shooter, float dmg) {
         this(SarpEntityRegistry.SUNLIGHT_LANCE_PROJECTILE.get(), levelIn);
         setOwner(shooter);
     }
@@ -78,21 +80,9 @@ public class SunlightLanceProjectile extends AbstractMagicProjectile {
     protected void onHit(HitResult pResult) {
         //irons_spellbooks.LOGGER.debug("Boom");
 
-        if (!level().isClientSide) {
-//            irons_spellbooks.LOGGER.debug("{}",pos);
-//            //Beam
-//            for (int i = 0; i < 40; i++) {
-//                Vec3 randomVec = new Vec3(
-//                        Utils.random.nextDouble() * .25 - .125,
-//                        Utils.random.nextDouble() * .25 - .125,
-//                        Utils.random.nextDouble() * .25 - .125
-//                );
-//                //level.addParticle(ParticleHelper.ELECTRICITY, pos.x + randomVec.x, pos.y + randomVec.y + i * .25, pos.z + randomVec.z, randomVec.x * .2, randomVec.y * .2, randomVec.z * .2);
-//                level.addParticle(ParticleHelper.ELECTRICITY, pos.x, pos.y, pos.z, 0,0,0);
-//            }
-        }
         this.discardHelper(pResult);
-        if (!this.level().isClientSide) {
+        if (!this.level().isClientSide && !hit) {
+            hit = true;
             impactParticles(xOld, yOld, zOld);
             float explosionRadius = 5;
             var explosionRadiusSqr = explosionRadius * explosionRadius;

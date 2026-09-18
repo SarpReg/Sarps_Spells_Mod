@@ -14,12 +14,16 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvent;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
 import net.sarpreg.sarpsspells.SarpsSpellsMod;
 import net.sarpreg.sarpsspells.entity.spells.sunlight_lance.SunlightLanceProjectile;
+import net.sarpreg.sarpsspells.registries.SarpMobEffectRegistry;
 import net.sarpreg.sarpsspells.registries.SarpySoundRegistry;
 import net.sarpreg.sarpsspells.util.SarparticleHelper;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
 import java.util.Optional;
@@ -71,6 +75,18 @@ public class SunlightLanceSpell extends AbstractSpell {
     }
 
     @Override
+    public void onServerPreCast(Level level, int spellLevel, LivingEntity entity, @Nullable MagicData playerMagicData) {
+
+        double x = entity.getX();
+        double y = entity.getY();
+        double z = entity.getZ();
+
+        MagicManager.spawnParticles(level, SarparticleHelper.SUNSPARK, x, y + 1, z, 15, 0, 0, 0, .5, false);
+
+        super.onServerPreCast(level, spellLevel, entity, playerMagicData);
+    }
+
+    @Override
     public Optional<SoundEvent> getCastFinishSound() {
         return Optional.of(SarpySoundRegistry.SUNLIGHT_LANCE_LAUNCH.get());
     }
@@ -82,13 +98,12 @@ public class SunlightLanceSpell extends AbstractSpell {
         double y = entity.getY();
         double z = entity.getZ();
 
-        MagicManager.spawnParticles(level, SarparticleHelper.SUNSPARK, x, y, z, 25, 0, .1, 0, 2, true);
-        MagicManager.spawnParticles(level, SarparticleHelper.SUNSPARK, x, y, z, 25, 0, .1, 0, .5, false);
+        MagicManager.spawnParticles(level, SarparticleHelper.SUNSPARK, x, y + 1, z, 25, 0, .1, 0, 2, true);
+        MagicManager.spawnParticles(level, SarparticleHelper.SUNSPARK, x, y + 1, z, 25, 0, .1, 0, .5, false);
         MagicManager.spawnParticles(level, new BlastwaveParticleOptions(SchoolRegistry.HOLY.get().getTargetingColor(), 3),
                 x, y, z, 1, 0, 0, 0, 0, true);
-        MagicManager.spawnParticles(level, ParticleTypes.ELECTRIC_SPARK, x, y, z, 70, 0, 0, 0, 1, false);
 
-        SunlightLanceProjectile lance = new SunlightLanceProjectile(level, entity);
+        SunlightLanceProjectile lance = new SunlightLanceProjectile(level, entity, getSpellPower(spellLevel, entity));
         lance.setPos(entity.position().add(0, entity.getEyeHeight(), 0).add(entity.getForward()));
         lance.shoot(entity.getLookAngle());
         lance.setDamage(getSpellPower(spellLevel, entity));
