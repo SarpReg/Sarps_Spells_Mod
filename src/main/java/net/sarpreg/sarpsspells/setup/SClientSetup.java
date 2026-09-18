@@ -1,135 +1,26 @@
 package net.sarpreg.sarpsspells.setup;
 
-import io.redspace.ironsspellbooks.IronsSpellbooks;
-import io.redspace.ironsspellbooks.api.backwards_compat.ClothingVariantHelper;
-import io.redspace.ironsspellbooks.api.backwards_compat.blocks.trial_spawner.TrialSpawnerRenderer;
-import io.redspace.ironsspellbooks.api.backwards_compat.blocks.vault.VaultRenderer;
-import io.redspace.ironsspellbooks.api.registry.SchoolRegistry;
-import io.redspace.ironsspellbooks.api.spells.SchoolType;
-import io.redspace.ironsspellbooks.block.alchemist_cauldron.AlchemistCauldronRenderer;
-import io.redspace.ironsspellbooks.block.pedestal.PedestalRenderer;
-import io.redspace.ironsspellbooks.block.portal_frame.PortalFrameRenderer;
-import io.redspace.ironsspellbooks.block.scroll_forge.ScrollForgeRenderer;
-import io.redspace.ironsspellbooks.block.statue.tyros_statue.TyrosStatueBlockRenderer;
-import io.redspace.ironsspellbooks.effect.PlanarSightEffect;
-import io.redspace.ironsspellbooks.entity.VisualFallingBlockRenderer;
-import io.redspace.ironsspellbooks.entity.mobs.dead_king_boss.DeadKingRenderer;
-import io.redspace.ironsspellbooks.entity.mobs.debug_wizard.DebugWizardRenderer;
-import io.redspace.ironsspellbooks.entity.mobs.frozen_humanoid.FrozenHumanoidRenderer;
-import io.redspace.ironsspellbooks.entity.mobs.horse.SpectralSteedRenderer;
-import io.redspace.ironsspellbooks.entity.mobs.ice_spider.IceSpiderRenderer;
-import io.redspace.ironsspellbooks.entity.mobs.keeper.KeeperRenderer;
-import io.redspace.ironsspellbooks.entity.mobs.necromancer.NecromancerRenderer;
-import io.redspace.ironsspellbooks.entity.mobs.raise_dead_summons.SummonedSkeletonMultiRenderer;
-import io.redspace.ironsspellbooks.entity.mobs.raise_dead_summons.SummonedZombieMultiRenderer;
-import io.redspace.ironsspellbooks.entity.mobs.wizards.alchemist.ApothecaristRenderer;
-import io.redspace.ironsspellbooks.entity.mobs.wizards.archevoker.ArchevokerRenderer;
-import io.redspace.ironsspellbooks.entity.mobs.wizards.cryomancer.CryomancerRenderer;
-import io.redspace.ironsspellbooks.entity.mobs.wizards.cultist.CultistRenderer;
-import io.redspace.ironsspellbooks.entity.mobs.wizards.cursed_armor_stand.CursedArmorStandRenderer;
-import io.redspace.ironsspellbooks.entity.mobs.wizards.fire_boss.FireBossRenderer;
-import io.redspace.ironsspellbooks.entity.mobs.wizards.priest.PriestRenderer;
-import io.redspace.ironsspellbooks.entity.mobs.wizards.pyromancer.PyromancerRenderer;
-import io.redspace.ironsspellbooks.entity.spells.acid_orb.AcidOrbRenderer;
-import io.redspace.ironsspellbooks.entity.spells.ball_lightning.BallLightningRenderer;
-import io.redspace.ironsspellbooks.entity.spells.black_hole.BlackHoleRenderer;
-import io.redspace.ironsspellbooks.entity.spells.blood_needle.BloodNeedleRenderer;
-import io.redspace.ironsspellbooks.entity.spells.blood_slash.BloodSlashRenderer;
-import io.redspace.ironsspellbooks.entity.spells.comet.CometRenderer;
-import io.redspace.ironsspellbooks.entity.spells.devour_jaw.DevourJawRenderer;
-import io.redspace.ironsspellbooks.entity.spells.eldritch_blast.EldritchBlastRenderer;
-import io.redspace.ironsspellbooks.entity.spells.electrocute.ElectrocuteRenderer;
-import io.redspace.ironsspellbooks.entity.spells.fiery_dagger.FieryDaggerRenderer;
-import io.redspace.ironsspellbooks.entity.spells.fire_arrow.FireArrowRenderer;
-import io.redspace.ironsspellbooks.entity.spells.fireball.FireballRenderer;
-import io.redspace.ironsspellbooks.entity.spells.firebolt.FireboltRenderer;
-import io.redspace.ironsspellbooks.entity.spells.guiding_bolt.GuidingBoltRenderer;
-import io.redspace.ironsspellbooks.entity.spells.gust.GustRenderer;
-import io.redspace.ironsspellbooks.entity.spells.ice_block.IceBlockRenderer;
-import io.redspace.ironsspellbooks.entity.spells.ice_spike.IceSpikeRenderer;
-import io.redspace.ironsspellbooks.entity.spells.ice_tomb.IceTombRenderer;
-import io.redspace.ironsspellbooks.entity.spells.icicle.IcicleRenderer;
-import io.redspace.ironsspellbooks.entity.spells.lightning_lance.LightningLanceRenderer;
-import io.redspace.ironsspellbooks.entity.spells.magic_arrow.MagicArrowRenderer;
-import io.redspace.ironsspellbooks.entity.spells.magic_missile.MagicMissileRenderer;
-import io.redspace.ironsspellbooks.entity.spells.magma_ball.MagmaBallRenderer;
-import io.redspace.ironsspellbooks.entity.spells.poison_arrow.PoisonArrowRenderer;
-import io.redspace.ironsspellbooks.entity.spells.portal.PortalRenderer;
-import io.redspace.ironsspellbooks.entity.spells.ray_of_frost.RayOfFrostRenderer;
-import io.redspace.ironsspellbooks.entity.spells.root.RootRenderer;
-import io.redspace.ironsspellbooks.entity.spells.shield.ShieldModel;
-import io.redspace.ironsspellbooks.entity.spells.shield.ShieldRenderer;
-import io.redspace.ironsspellbooks.entity.spells.shield.ShieldTrimModel;
-import io.redspace.ironsspellbooks.entity.spells.skull_projectile.SkullProjectileRenderer;
-import io.redspace.ironsspellbooks.entity.spells.small_magic_arrow.SmallMagicArrowRenderer;
-import io.redspace.ironsspellbooks.entity.spells.snowball.SnowballRenderer;
-import io.redspace.ironsspellbooks.entity.spells.spectral_hammer.SpectralHammerRenderer;
-import io.redspace.ironsspellbooks.entity.spells.summoned_weapons.SummonedClaymoreModel;
-import io.redspace.ironsspellbooks.entity.spells.summoned_weapons.SummonedRapierModel;
-import io.redspace.ironsspellbooks.entity.spells.summoned_weapons.SummonedSwordModel;
-import io.redspace.ironsspellbooks.entity.spells.summoned_weapons.SummonedSwordRenderer;
-import io.redspace.ironsspellbooks.entity.spells.sunbeam.SunbeamRenderer;
-import io.redspace.ironsspellbooks.entity.spells.target_area.TargetAreaRenderer;
-import io.redspace.ironsspellbooks.entity.spells.thrown_item.ThrownItemRenderer;
 import io.redspace.ironsspellbooks.entity.spells.thrown_spear.ThrownSpearRenderer;
-import io.redspace.ironsspellbooks.entity.spells.thunderstep.ThunderstepProjectileRenderer;
-import io.redspace.ironsspellbooks.entity.spells.void_tentacle.VoidTentacleRenderer;
-import io.redspace.ironsspellbooks.entity.spells.wisp.WispRenderer;
-import io.redspace.ironsspellbooks.gui.arcane_anvil.ArcaneAnvilScreen;
-import io.redspace.ironsspellbooks.gui.inscription_table.InscriptionTableScreen;
-import io.redspace.ironsspellbooks.gui.scroll_forge.ScrollForgeScreen;
-import io.redspace.ironsspellbooks.item.SpellBook;
-import io.redspace.ironsspellbooks.item.WaywardCompass;
-import io.redspace.ironsspellbooks.item.weapons.AutoloaderCrossbow;
-import io.redspace.ironsspellbooks.item.weapons.pyrium_staff.PyriumStaffHeadModel;
-import io.redspace.ironsspellbooks.item.weapons.pyrium_staff.PyriumStaffOrbModel;
-import io.redspace.ironsspellbooks.particle.*;
-import io.redspace.ironsspellbooks.registries.*;
+import io.redspace.ironsspellbooks.registries.EntityRegistry;
 import io.redspace.ironsspellbooks.render.*;
-import io.redspace.ironsspellbooks.render.animation.AnimationHelper;
-import io.redspace.ironsspellbooks.util.IMinecraftInstanceHelper;
-import io.redspace.ironsspellbooks.util.MinecraftInstanceHelper;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.screens.MenuScreens;
-import net.minecraft.client.model.HumanoidModel;
-import net.minecraft.client.model.geom.LayerDefinitions;
-import net.minecraft.client.model.geom.builders.CubeDeformation;
-import net.minecraft.client.model.geom.builders.LayerDefinition;
-import net.minecraft.client.renderer.FogRenderer;
 import net.minecraft.client.renderer.entity.*;
-import net.minecraft.client.renderer.item.CompassItemPropertyFunction;
-import net.minecraft.client.renderer.item.ItemProperties;
-import net.minecraft.client.resources.model.BakedModel;
-import net.minecraft.client.resources.model.ModelResourceLocation;
-import net.minecraft.nbt.CompoundTag;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.CrossbowItem;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.*;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod.EventBusSubscriber;
 import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 import net.sarpreg.sarpsspells.SarpsSpellsMod;
-import net.sarpreg.sarpsspells.entity.spells.sunlight_lance.SunlightLanceProjectile;
 import net.sarpreg.sarpsspells.entity.spells.sunlight_lance.SunlightLanceRenderer;
 import net.sarpreg.sarpsspells.particle.SunsparkParticle;
-import net.sarpreg.sarpsspells.registries.EntityRegistry;
+import net.sarpreg.sarpsspells.registries.SarpEntityRegistry;
 import net.sarpreg.sarpsspells.registries.SarpMobEffectRegistry;
 import net.sarpreg.sarpsspells.registries.SarparticleRegistry;
 import net.sarpreg.sarpsspells.render.SChargeSpellLayer;
-import org.jetbrains.annotations.Nullable;
-import top.theillusivec4.curios.api.client.CuriosRendererRegistry;
 
 import java.util.Map;
-import java.util.function.BiFunction;
-
-import static io.redspace.ironsspellbooks.render.EnergySwirlLayer.CHARGE_TEXTURE;
-import static io.redspace.ironsspellbooks.render.EnergySwirlLayer.EVASION_TEXTURE;
 
 import static net.sarpreg.sarpsspells.effect.AscendanceEffect.ASCENDANCE_TEXTURE;
 
@@ -203,18 +94,8 @@ public class SClientSetup {
 
     @SubscribeEvent
     public static void registerRenderers(final EntityRenderersEvent.AddLayers event) {
-        /*addLayerToPlayerSkin(event, "default");
+        addLayerToPlayerSkin(event, "default");
         addLayerToPlayerSkin(event, "slim");
-        for (Map.Entry<EntityType<?>, EntityRenderer<?>> entry : Minecraft.getInstance().getEntityRenderDispatcher().renderers.entrySet()) {
-            EntityRenderer<?> livingEntityRendererTest = entry.getValue();
-            if (livingEntityRendererTest instanceof LivingEntityRenderer) {
-                EntityType<?> entityType = entry.getKey();
-                var renderer = event.getRenderer((EntityType) entityType);
-                if (renderer != null) {
-                    renderer.addLayer(new SpellTargetingLayer.Vanilla<>(renderer));
-                }
-            }
-        }*/
     }
 
     @SuppressWarnings({"rawtypes", "unchecked"})
@@ -237,8 +118,8 @@ public class SClientSetup {
 
     @SubscribeEvent
     public static void rendererRegister(EntityRenderersEvent.RegisterRenderers event) {
-        event.registerEntityRenderer(EntityRegistry.SUNLIGHT_LANCE_PROJECTILE.get(), SunlightLanceRenderer::new);
-        event.registerEntityRenderer(io.redspace.ironsspellbooks.registries.EntityRegistry.THROWN_SPEAR.get(), ThrownSpearRenderer::new);
+        event.registerEntityRenderer(SarpEntityRegistry.SUNLIGHT_LANCE_PROJECTILE.get(), SunlightLanceRenderer::new);
+        event.registerEntityRenderer(EntityRegistry.THROWN_SPEAR.get(), ThrownSpearRenderer::new);
 
     }
 

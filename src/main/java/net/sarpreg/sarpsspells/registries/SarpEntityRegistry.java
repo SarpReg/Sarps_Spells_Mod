@@ -12,7 +12,7 @@ import net.sarpreg.sarpsspells.entity.spells.sculk_tendril.SculkTendril;
 import net.sarpreg.sarpsspells.entity.spells.sunlight_lance.SunlightLanceProjectile;
 
 
-public class EntityRegistry {
+public class SarpEntityRegistry {
     private static final DeferredRegister<EntityType<?>> ENTITIES = DeferredRegister.create(Registries.ENTITY_TYPE, SarpsSpellsMod.MODID);
 
     public static void register(IEventBus eventBus) {

@@ -18,6 +18,7 @@ import net.minecraft.client.renderer.entity.RenderLayerParent;
 import net.minecraft.client.renderer.entity.layers.RenderLayer;
 import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.entity.LivingEntity;
+import net.sarpreg.sarpsspells.entity.spells.sunlight_lance.SunlightLanceRenderer;
 import net.sarpreg.sarpsspells.registries.SarpySpellRegistry;
 import software.bernie.geckolib.cache.object.BakedGeoModel;
 import software.bernie.geckolib.renderer.GeoEntityRenderer;
@@ -49,7 +50,7 @@ public class SChargeSpellLayer {
         if (spellId.equals(SarpySpellRegistry.SUNLIGHT_LANCE_SPELL.get().getSpellId())) {
             poseStack.translate((double) ((float) (offhand ? -1 : 1) / 32.0F) - .125, .5, 0);
             poseStack.mulPose(Axis.YP.rotationDegrees(180.0F));
-            LightningLanceRenderer.renderModel(poseStack, bufferSource, entity.tickCount);
+            SunlightLanceRenderer.renderModel(poseStack, bufferSource, entity.tickCount);
         }
     }
 

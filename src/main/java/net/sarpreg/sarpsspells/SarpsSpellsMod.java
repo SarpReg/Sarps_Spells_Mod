@@ -1,7 +1,6 @@
 package net.sarpreg.sarpsspells;
 
 import com.mojang.logging.LogUtils;
-import io.redspace.ironsspellbooks.IronsSpellbooks;
 import net.minecraft.client.renderer.entity.EntityRenderers;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.api.distmarker.Dist;
@@ -17,7 +16,6 @@ import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import net.sarpreg.sarpsspells.entity.spells.sculk_tendril.SculkTendrilRenderer;
 import net.sarpreg.sarpsspells.registries.*;
 import net.sarpreg.sarpsspells.setup.SModSetup;
-import net.sarpreg.sarpsspells.setup.SPacketDistributor;
 import org.jetbrains.annotations.NotNull;
 import org.slf4j.Logger;
 
@@ -45,7 +43,7 @@ public class SarpsSpellsMod
         SarpMobEffectRegistry.register(modEventBus);
         SarpttributeRegistry.register(modEventBus);
         SarpySchoolRegistry.register(modEventBus);
-        EntityRegistry.register(modEventBus);
+        SarpEntityRegistry.register(modEventBus);
         SarpItemRegistry.register(modEventBus);
         SarparticleRegistry.register(modEventBus);
 
@@ -79,7 +77,7 @@ public class SarpsSpellsMod
         @SubscribeEvent
         public static void onClientSetup(FMLClientSetupEvent event)
         {
-            EntityRenderers.register(EntityRegistry.SCULK_TENDRIL.get(), SculkTendrilRenderer::new);
+            EntityRenderers.register(SarpEntityRegistry.SCULK_TENDRIL.get(), SculkTendrilRenderer::new);
         }
     }
 

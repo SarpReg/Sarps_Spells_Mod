@@ -69,7 +69,7 @@ public class SculkRiptideEffect extends MagicMobEffect implements ISyncedMobEffe
                 if (ignore != entity.getUUID() && distanceSqr < explosionRadiusSqr && entity.canBeHitByProjectile() && Utils.hasLineOfSight(level, losPoint, entity.getBoundingBox().getCenter(), true)) {
                     double p = (1 - distanceSqr / explosionRadiusSqr);
                     float damage = (float) (amplifier * p * 0.5);
-                    DamageSources.applyDamage(entity, damage, SarpySpellRegistry.BLOOM_OF_SCULK_SPELL.get().getDamageSource(livingEntity));
+                    //DamageSources.applyDamage(entity, damage, SarpySpellRegistry.BLOOM_OF_SCULK_SPELL.get().getDamageSource(livingEntity));
                 }
             }
             livingEntity.setDeltaMovement(new Vec3(0,0,0));
