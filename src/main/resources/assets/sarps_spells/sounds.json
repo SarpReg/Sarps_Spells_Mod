@@ -10,6 +10,12 @@
     "sounds": [
       "sarps_spells:sunlight_lance_strike"
     ]
+  },
+
+  "sunlight_lance_launch": {
+    "sounds": [
+      "sarps_spells:sunlight_lance_launch"
+    ]
   }
 
 }

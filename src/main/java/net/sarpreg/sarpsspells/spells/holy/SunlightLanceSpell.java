@@ -72,7 +72,7 @@ public class SunlightLanceSpell extends AbstractSpell {
 
     @Override
     public Optional<SoundEvent> getCastFinishSound() {
-        return Optional.of(SoundRegistry.LIGHTNING_WOOSH_01.get());
+        return Optional.of(SarpySoundRegistry.SUNLIGHT_LANCE_LAUNCH.get());
     }
 
     @Override

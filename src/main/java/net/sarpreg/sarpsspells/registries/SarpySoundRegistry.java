@@ -17,9 +17,9 @@ public class SarpySoundRegistry {
         SOUND_EVENTS.register(eventBus);
     }
 
-    //TODO: bring sound locations into spec
     public static RegistryObject<SoundEvent> SUNLIGHT_LANCE_CAST = registerSoundEvent("sunlight_lance_cast");
     public static RegistryObject<SoundEvent> SUNLIGHT_LANCE_STRIKE = registerSoundEvent("sunlight_lance_strike");
+    public static RegistryObject<SoundEvent> SUNLIGHT_LANCE_LAUNCH = registerSoundEvent("sunlight_lance_launch");
 
 
     private static RegistryObject<SoundEvent> registerSoundEvent(String name) {
