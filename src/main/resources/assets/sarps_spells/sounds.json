@@ -1,0 +1,15 @@
+{
+
+  "sunlight_lance_cast": {
+    "sounds": [
+      "sarps_spells:sunlight_lance_cast"
+    ]
+  },
+
+  "sunlight_lance_strike": {
+    "sounds": [
+      "sarps_spells:sunlight_lance_strike"
+    ]
+  }
+
+}

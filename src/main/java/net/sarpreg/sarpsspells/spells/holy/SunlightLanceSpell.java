@@ -6,7 +6,10 @@ import io.redspace.ironsspellbooks.api.registry.SchoolRegistry;
 import io.redspace.ironsspellbooks.api.spells.*;
 import io.redspace.ironsspellbooks.api.util.AnimationHolder;
 import io.redspace.ironsspellbooks.api.util.Utils;
+import io.redspace.ironsspellbooks.capabilities.magic.MagicManager;
+import io.redspace.ironsspellbooks.particle.BlastwaveParticleOptions;
 import io.redspace.ironsspellbooks.registries.SoundRegistry;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.ResourceLocation;
@@ -15,6 +18,8 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
 import net.sarpreg.sarpsspells.SarpsSpellsMod;
 import net.sarpreg.sarpsspells.entity.spells.sunlight_lance.SunlightLanceProjectile;
+import net.sarpreg.sarpsspells.registries.SarpySoundRegistry;
+import net.sarpreg.sarpsspells.util.SarparticleHelper;
 
 import java.util.List;
 import java.util.Optional;
@@ -62,7 +67,7 @@ public class SunlightLanceSpell extends AbstractSpell {
 
     @Override
     public Optional<SoundEvent> getCastStartSound() {
-        return Optional.of(SoundRegistry.DIVINE_SMITE_WINDUP.get());
+        return Optional.of(SarpySoundRegistry.SUNLIGHT_LANCE_CAST.get());
     }
 
     @Override
@@ -73,7 +78,15 @@ public class SunlightLanceSpell extends AbstractSpell {
     @Override
     public void onCast(Level level, int spellLevel, LivingEntity entity, CastSource castSource, MagicData playerMagicData) {
 
-        //TODO: make it appear on the players hand.
+        double x = entity.getX();
+        double y = entity.getY();
+        double z = entity.getZ();
+
+        MagicManager.spawnParticles(level, SarparticleHelper.SUNSPARK, x, y, z, 25, 0, .1, 0, 2, true);
+        MagicManager.spawnParticles(level, SarparticleHelper.SUNSPARK, x, y, z, 25, 0, .1, 0, .5, false);
+        MagicManager.spawnParticles(level, new BlastwaveParticleOptions(SchoolRegistry.HOLY.get().getTargetingColor(), 3),
+                x, y, z, 1, 0, 0, 0, 0, true);
+        MagicManager.spawnParticles(level, ParticleTypes.ELECTRIC_SPARK, x, y, z, 70, 0, 0, 0, 1, false);
 
         SunlightLanceProjectile lance = new SunlightLanceProjectile(level, entity);
         lance.setPos(entity.position().add(0, entity.getEyeHeight(), 0).add(entity.getForward()));

@@ -46,6 +46,7 @@ public class SarpsSpellsMod
         SarpEntityRegistry.register(modEventBus);
         SarpItemRegistry.register(modEventBus);
         SarparticleRegistry.register(modEventBus);
+        SarpySoundRegistry.register(modEventBus);
 
 
         // Register the item to a creative tab

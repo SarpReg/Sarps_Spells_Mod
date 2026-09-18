@@ -22,6 +22,7 @@ import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import net.sarpreg.sarpsspells.registries.SarpEntityRegistry;
+import net.sarpreg.sarpsspells.registries.SarpySoundRegistry;
 import net.sarpreg.sarpsspells.registries.SarpySpellRegistry;
 import net.sarpreg.sarpsspells.util.SarparticleHelper;
 
@@ -33,13 +34,13 @@ public class SunlightLanceProjectile extends AbstractMagicProjectile {
     @Override
     public void trailParticles() {
         Vec3 vec3 = this.position().subtract(getDeltaMovement());
-        level().addParticle(SarparticleHelper.SUNSPARK, vec3.x, vec3.y, vec3.z, 0, 0, 0);
+        level().addParticle(SarparticleHelper.SUNSPARK, vec3.x, vec3.y, vec3.z, 0, .1, 0);
     }
 
     @Override
     public void impactParticles(double x, double y, double z) {
-        MagicManager.spawnParticles(level(), SarparticleHelper.SUNSPARK, x, y, z, 75, .1, .1, .1, 2, true);
-        MagicManager.spawnParticles(level(), SarparticleHelper.SUNSPARK, x, y, z, 75, .1, .1, .1, .5, false);
+        MagicManager.spawnParticles(level(), SarparticleHelper.SUNSPARK, x, y, z, 75, 0, .1, 0, 2, true);
+        MagicManager.spawnParticles(level(), SarparticleHelper.SUNSPARK, x, y, z, 75, 0, .1, 0, .5, false);
     }
 
     @Override
@@ -104,7 +105,7 @@ public class SunlightLanceProjectile extends AbstractMagicProjectile {
                 }
             }
             PacketDistributor.sendToPlayersTrackingEntity(this, new FieryExplosionParticlesPacket(pResult.getLocation().subtract(getDeltaMovement().scale(0.5)), getExplosionRadius()));
-            this.playSound(SoundRegistry.DIVINE_SMITE_CAST.get(), 4, .65f);
+            this.playSound(SarpySoundRegistry.SUNLIGHT_LANCE_STRIKE.get(), 2.1f, .65f);
             MagicManager.spawnParticles(level(), new BlastwaveParticleOptions(SchoolRegistry.HOLY.get().getTargetingColor(), 5),
                     xOld, yOld, zOld, 1, 0, 0, 0, 0, true);
             MagicManager.spawnParticles(level(), ParticleTypes.ELECTRIC_SPARK, xOld, yOld, zOld, 70, 0, 0, 0, 1, false);
