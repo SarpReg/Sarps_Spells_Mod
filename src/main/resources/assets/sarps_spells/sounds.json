@@ -16,6 +16,29 @@
     "sounds": [
       "sarps_spells:sunlight_lance_launch"
     ]
-  }
+  },
 
+  "law_of_causality_prepare": {
+    "sounds": [
+      "sarps_spells:law_of_causality_prepare"
+    ]
+  },
+
+  "law_of_causality_cast": {
+    "sounds": [
+      "sarps_spells:law_of_causality_cast"
+    ]
+  },
+
+  "sunlight_needle_cast": {
+    "sounds": [
+      "sarps_spells:sunlight_needle_cast"
+    ]
+  },
+
+  "sunlight_needle_strike": {
+    "sounds": [
+      "sarps_spells:sunlight_needle_strike"
+    ]
+  }
 }

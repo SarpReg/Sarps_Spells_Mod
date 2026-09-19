@@ -20,6 +20,10 @@ public class SarpySoundRegistry {
     public static RegistryObject<SoundEvent> SUNLIGHT_LANCE_CAST = registerSoundEvent("sunlight_lance_cast");
     public static RegistryObject<SoundEvent> SUNLIGHT_LANCE_STRIKE = registerSoundEvent("sunlight_lance_strike");
     public static RegistryObject<SoundEvent> SUNLIGHT_LANCE_LAUNCH = registerSoundEvent("sunlight_lance_launch");
+    public static RegistryObject<SoundEvent> LAW_OF_CAUSALITY_PREPARE = registerSoundEvent("law_of_causality_prepare");
+    public static RegistryObject<SoundEvent> LAW_OF_CAUSALITY_CAST = registerSoundEvent("law_of_causality_cast");
+    public static RegistryObject<SoundEvent> SUNLIGHT_NEEDLE_CAST = registerSoundEvent("sunlight_needle_cast");
+    public static RegistryObject<SoundEvent> SUNLIGHT_NEEDLE_STRIKE = registerSoundEvent("sunlight_needle_strike");
 
 
     private static RegistryObject<SoundEvent> registerSoundEvent(String name) {

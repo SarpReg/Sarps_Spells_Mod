@@ -14,6 +14,7 @@ import net.minecraftforge.fml.common.Mod.EventBusSubscriber;
 import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 import net.sarpreg.sarpsspells.SarpsSpellsMod;
 import net.sarpreg.sarpsspells.entity.spells.sunlight_lance.SunlightLanceRenderer;
+import net.sarpreg.sarpsspells.entity.spells.sunlight_needle.SunlightNeedleRenderer;
 import net.sarpreg.sarpsspells.particle.SunsparkParticle;
 import net.sarpreg.sarpsspells.registries.SarpEntityRegistry;
 import net.sarpreg.sarpsspells.registries.SarpMobEffectRegistry;
@@ -120,6 +121,7 @@ public class SClientSetup {
     public static void rendererRegister(EntityRenderersEvent.RegisterRenderers event) {
         event.registerEntityRenderer(SarpEntityRegistry.SUNLIGHT_LANCE_PROJECTILE.get(), SunlightLanceRenderer::new);
         event.registerEntityRenderer(EntityRegistry.THROWN_SPEAR.get(), ThrownSpearRenderer::new);
+        event.registerEntityRenderer(SarpEntityRegistry.SUNLIGHT_NEEDLE.get(), SunlightNeedleRenderer::new);
 
     }
 

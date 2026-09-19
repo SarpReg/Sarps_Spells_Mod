@@ -94,7 +94,6 @@ public class SunlightLanceProjectile extends AbstractMagicProjectile {
                     DamageSources.applyDamage(entity, this.damage, SarpySpellRegistry.SUNLIGHT_LANCE_SPELL.get().getDamageSource(this, getOwner()));
                 }
             }
-            PacketDistributor.sendToPlayersTrackingEntity(this, new FieryExplosionParticlesPacket(pResult.getLocation().subtract(getDeltaMovement().scale(0.5)), getExplosionRadius()));
             this.playSound(SarpySoundRegistry.SUNLIGHT_LANCE_STRIKE.get(), 2.1f, .65f);
             MagicManager.spawnParticles(level(), new BlastwaveParticleOptions(SchoolRegistry.HOLY.get().getTargetingColor(), 5),
                     xOld, yOld, zOld, 1, 0, 0, 0, 0, true);

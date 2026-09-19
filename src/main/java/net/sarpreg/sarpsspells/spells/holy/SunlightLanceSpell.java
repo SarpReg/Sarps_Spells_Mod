@@ -5,8 +5,10 @@ import io.redspace.ironsspellbooks.api.magic.MagicData;
 import io.redspace.ironsspellbooks.api.registry.SchoolRegistry;
 import io.redspace.ironsspellbooks.api.spells.*;
 import io.redspace.ironsspellbooks.api.util.AnimationHolder;
+import io.redspace.ironsspellbooks.api.util.RaycastBuilder;
 import io.redspace.ironsspellbooks.api.util.Utils;
 import io.redspace.ironsspellbooks.capabilities.magic.MagicManager;
+import io.redspace.ironsspellbooks.entity.spells.blood_needle.BloodNeedle;
 import io.redspace.ironsspellbooks.particle.BlastwaveParticleOptions;
 import io.redspace.ironsspellbooks.registries.SoundRegistry;
 import net.minecraft.core.particles.ParticleTypes;
@@ -14,12 +16,15 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvent;
+import net.minecraft.util.Mth;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.Vec3;
 import net.sarpreg.sarpsspells.SarpsSpellsMod;
 import net.sarpreg.sarpsspells.entity.spells.sunlight_lance.SunlightLanceProjectile;
+import net.sarpreg.sarpsspells.entity.spells.sunlight_needle.SunlightNeedle;
 import net.sarpreg.sarpsspells.particle.AirBlastwaveParticleOptions;
 import net.sarpreg.sarpsspells.registries.SarpMobEffectRegistry;
 import net.sarpreg.sarpsspells.registries.SarpySoundRegistry;
@@ -109,6 +114,25 @@ public class SunlightLanceSpell extends AbstractSpell {
         lance.shoot(entity.getLookAngle());
         lance.setDamage(getSpellPower(spellLevel, entity));
         level.addFreshEntity(lance);
+
+        if (spellLevel == this.getMaxLevel()) {
+            var raycast = RaycastBuilder.begin(level, entity)
+                    .range(32)
+                    .checkForBlocks(true)
+                    .build();
+            int numberOfNeedles = Math.max((2 * spellLevel) - 4, 0);
+            for (int i = 0; i < 6; i++) {
+                SunlightNeedle needle = new SunlightNeedle(level, entity);
+                int rotation = (360 / numberOfNeedles) / 2 * i - ((360 / numberOfNeedles) / 4);
+                needle.setDamage(getSpellPower(spellLevel, entity) / 4);
+                needle.setZRot(rotation);
+                Vec3 spawn = entity.getEyePosition().add(new Vec3(0, 3.5, 0).zRot(rotation * Mth.DEG_TO_RAD).xRot(-entity.getXRot() * Mth.DEG_TO_RAD).yRot(-entity.getYRot() * Mth.DEG_TO_RAD));
+                needle.moveTo(spawn);
+                needle.shoot(entity.getLookAngle());
+                level.addFreshEntity(needle);
+            }
+        }
+
         super.onCast(level, spellLevel, entity, castSource, playerMagicData);
 
     }

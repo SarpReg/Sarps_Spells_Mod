@@ -7,15 +7,21 @@ import io.redspace.ironsspellbooks.damage.DamageSources;
 import io.redspace.ironsspellbooks.damage.SpellDamageSource;
 import io.redspace.ironsspellbooks.effect.ISyncedMobEffect;
 import io.redspace.ironsspellbooks.effect.MagicMobEffect;
+import io.redspace.ironsspellbooks.registries.SoundRegistry;
 import io.redspace.ironsspellbooks.util.ParticleHelper;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.client.event.sound.SoundEvent;
 import net.sarpreg.sarpsspells.registries.SarpMobEffectRegistry;
+import net.sarpreg.sarpsspells.registries.SarpySoundRegistry;
 import net.sarpreg.sarpsspells.registries.SarpySpellRegistry;
 import net.sarpreg.sarpsspells.spells.holy.LawOfCausalitySpell;
 import net.sarpreg.sarpsspells.util.SarparticleHelper;
@@ -47,11 +53,12 @@ public class LawOfCausalityEffect extends MagicMobEffect implements ISyncedMobEf
                         SpellDamageSource dmgSrc = SpellDamageSource.source(target, entity, SarpySpellRegistry.LAW_OF_CAUSALITY_SPELL.get());
 
                         MagicManager.spawnParticles(entity.level(), ParticleHelper.CLEANSE_PARTICLE, livingEntity.getX(), livingEntity.getY() + livingEntity.getBbHeight() / 2, livingEntity.getZ(), 40, livingEntity.getBbWidth() / 3, livingEntity.getBbHeight() / 3, livingEntity.getBbWidth() / 3, 0.1, false);
-                        MagicManager.spawnParticles(entity.level(), ParticleHelper.FIRE, livingEntity.getX(), livingEntity.getY() + livingEntity.getBbHeight() / 2, livingEntity.getZ(), 5, livingEntity.getBbWidth() / 3, livingEntity.getBbHeight() / 3, livingEntity.getBbWidth() / 3, 0.1, false);
+                        MagicManager.spawnParticles(entity.level(), SarparticleHelper.SUNSPARK, livingEntity.getX(), livingEntity.getY() + livingEntity.getBbHeight() / 2, livingEntity.getZ(), 5, livingEntity.getBbWidth() / 3, livingEntity.getBbHeight() / 3, livingEntity.getBbWidth() / 3, 0.1, false);
                         DamageSources.applyDamage(target, damage, dmgSrc);
                     }
                 });
 
+                entity.level().playSound(entity, BlockPos.containing(entity.getPosition(0)), SoundRegistry.FIERY_EXPLOSION.get(), SoundSource.AMBIENT, 3, 1);
                 MagicManager.spawnParticles(entity.level(), SarparticleHelper.SUNSPARK, entity.getX(), entity.getY() + 1, entity.getZ(), 25, 0, .1, 0, 2, true);
                 MagicManager.spawnParticles(entity.level(), SarparticleHelper.SUNSPARK, entity.getX(), entity.getY() + 1, entity.getZ(), 25, 0, .1, 0, .5, false);
 
@@ -61,18 +68,8 @@ public class LawOfCausalityEffect extends MagicMobEffect implements ISyncedMobEf
     }
 
     @Override
-    public void applyEffectTick(LivingEntity livingEntity, int amplifier) {
-        ParticleOptions particle = ParticleHelper.CLEANSE_PARTICLE;
-        var random = livingEntity.getRandom();
-        for (int i = 0; i < 2; i++) {
-            Vec3 motion = new Vec3(
-                    random.nextFloat() * 2 - 1,
-                    random.nextFloat() * 2 - 1,
-                    random.nextFloat() * 2 - 1
-            );
-            motion = motion.scale(.04f);
-            livingEntity.level().addParticle(particle, livingEntity.getRandomX(.4f), livingEntity.getRandomY(), livingEntity.getRandomZ(.4f), motion.x, motion.y, motion.z);
-        }
+    public void clientTick(LivingEntity livingEntity, MobEffectInstance instance) {
+        MagicManager.spawnParticles(livingEntity.level(), SarparticleHelper.SUNSPARK, livingEntity.getRandomX(.4f), livingEntity.getRandomY(), livingEntity.getRandomZ(.4f), 2, 0, .1f, 0, .5, false);
     }
 
     public static double damageFor(@Nullable Entity entity) {

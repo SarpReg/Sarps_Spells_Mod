@@ -8,6 +8,7 @@ import io.redspace.ironsspellbooks.api.spells.AbstractSpell;
 import io.redspace.ironsspellbooks.api.spells.CastSource;
 import io.redspace.ironsspellbooks.api.spells.CastType;
 import io.redspace.ironsspellbooks.api.spells.SpellRarity;
+import io.redspace.ironsspellbooks.api.util.AnimationHolder;
 import io.redspace.ironsspellbooks.api.util.RaycastBuilder;
 import io.redspace.ironsspellbooks.api.util.Utils;
 import io.redspace.ironsspellbooks.capabilities.magic.MagicManager;
@@ -38,6 +39,8 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.EntityHitResult;
 import net.sarpreg.sarpsspells.SarpsSpellsMod;
 import net.sarpreg.sarpsspells.registries.SarpMobEffectRegistry;
+import net.sarpreg.sarpsspells.registries.SarpySoundRegistry;
+import net.sarpreg.sarpsspells.util.SarpSpellAnims;
 import net.sarpreg.sarpsspells.util.SarparticleHelper;
 import org.jetbrains.annotations.Nullable;
 
@@ -90,7 +93,12 @@ public class LawOfCausalitySpell extends AbstractSpell {
 
     @Override
     public Optional<SoundEvent> getCastStartSound() {
-        return Optional.of(SoundRegistry.CLOUD_OF_REGEN_LOOP.get());
+        return Optional.of(SarpySoundRegistry.LAW_OF_CAUSALITY_PREPARE.get());
+    }
+
+    @Override
+    public Optional<SoundEvent> getCastFinishSound() {
+        return Optional.of(SarpySoundRegistry.LAW_OF_CAUSALITY_CAST.get());
     }
 
     @Override
@@ -115,10 +123,10 @@ public class LawOfCausalitySpell extends AbstractSpell {
         if (playerMagicData.getAdditionalCastData() instanceof TargetEntityCastData targetData) {
             var targetEntity = targetData.getTarget((ServerLevel) level);
             if (targetEntity != null) {
-                targetEntity.addEffect(new MobEffectInstance(SarpMobEffectRegistry.LAW_OF_CAUSALITY.get(), 15 + getDuration(spellLevel, entity), 0, false, false, true));
+                targetEntity.addEffect(new MobEffectInstance(SarpMobEffectRegistry.LAW_OF_CAUSALITY.get(), 15 + getDuration(spellLevel, entity), 0, false, true, true));
 
-                MagicManager.spawnParticles(level, SarparticleHelper.SUNSPARK, x, y + 1, z, 25, 0, .1, 0, 2, true);
-                MagicManager.spawnParticles(level, SarparticleHelper.SUNSPARK, x, y + 1, z, 25, 0, .1, 0, .5, false);
+                MagicManager.spawnParticles(level, SarparticleHelper.SUNSPARK, x, y + 1, z, 25, 0, .1, 0, .8, true);
+                MagicManager.spawnParticles(level, SarparticleHelper.SUNSPARK, x, y + 1, z, 45, 0, .1, 0, .5, false);
             }
         }
         super.onCast(level, spellLevel, entity, castSource, playerMagicData);
@@ -141,4 +149,14 @@ public class LawOfCausalitySpell extends AbstractSpell {
     public int getDuration(int spellLevel, LivingEntity caster) {
         return (int) (getSpellPower(spellLevel, caster) * 20);
     }
+
+    public AnimationHolder getCastStartAnimation() {
+        return SarpSpellAnims.ANIMATION_LAW_OF_REGRESSION_PREPARE;
+    }
+
+    public AnimationHolder getCastFinishAnimation() {
+        return SarpSpellAnims.ANIMATION_LAW_OF_REGRESSION_CAST;
+    }
+
+
 }

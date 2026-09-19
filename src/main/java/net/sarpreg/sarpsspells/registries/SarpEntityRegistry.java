@@ -10,6 +10,7 @@ import net.minecraftforge.registries.RegistryObject;
 import net.sarpreg.sarpsspells.SarpsSpellsMod;
 import net.sarpreg.sarpsspells.entity.spells.sculk_tendril.SculkTendril;
 import net.sarpreg.sarpsspells.entity.spells.sunlight_lance.SunlightLanceProjectile;
+import net.sarpreg.sarpsspells.entity.spells.sunlight_needle.SunlightNeedle;
 
 
 public class SarpEntityRegistry {
@@ -24,6 +25,12 @@ public class SarpEntityRegistry {
                     .sized(1.25f, 1.25f)
                     .clientTrackingRange(64)
                     .build(ResourceLocation.fromNamespaceAndPath(SarpsSpellsMod.MODID, "sunlight_lance").toString()));
+
+    public static final RegistryObject<EntityType<SunlightNeedle>> SUNLIGHT_NEEDLE =
+            ENTITIES.register("sunlight_needle", () -> EntityType.Builder.<SunlightNeedle>of(SunlightNeedle::new, MobCategory.MISC)
+                    .sized(.5f, .5f)
+                    .clientTrackingRange(64)
+                    .build(ResourceLocation.fromNamespaceAndPath(SarpsSpellsMod.MODID, "sunlight_needle").toString()));
 
     public static final RegistryObject<EntityType<SculkTendril>> SCULK_TENDRIL =
             ENTITIES.register("sculk_tendril", () -> EntityType.Builder.<SculkTendril>of(SculkTendril::new, MobCategory.MISC)
