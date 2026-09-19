@@ -46,11 +46,11 @@ public class SunlightNeedleSpell extends AbstractSpell {
             .build();
 
     public SunlightNeedleSpell() {
-        this.manaCostPerLevel = 30;
-        this.baseSpellPower = 5;
+        this.manaCostPerLevel = 5;
+        this.baseSpellPower = 2;
         this.spellPowerPerLevel = 1;
-        this.castTime = 30;
-        this.baseManaCost = 150;
+        this.castTime = 0;
+        this.baseManaCost = 10;
     }
 
     @Override

@@ -53,11 +53,11 @@ public class SunlightLanceSpell extends AbstractSpell {
             .build();
 
     public SunlightLanceSpell() {
-        this.manaCostPerLevel = 30;
+        this.manaCostPerLevel = 20;
         this.baseSpellPower = 5;
         this.spellPowerPerLevel = 1;
         this.castTime = 30;
-        this.baseManaCost = 150;
+        this.baseManaCost = 100;
     }
 
     @Override
@@ -123,7 +123,7 @@ public class SunlightLanceSpell extends AbstractSpell {
             int numberOfNeedles = Math.max((2 * spellLevel) - 4, 0);
             for (int i = 0; i < 6; i++) {
                 SunlightNeedle needle = new SunlightNeedle(level, entity);
-                int rotation = (360 / numberOfNeedles) / 2 * i - ((360 / numberOfNeedles) / 4);
+                int rotation = (360 / numberOfNeedles) / 2 * i - ((360 / numberOfNeedles) / 4) + 150;
                 needle.setDamage(getSpellPower(spellLevel, entity) / 4);
                 needle.setZRot(rotation);
                 Vec3 spawn = entity.getEyePosition().add(new Vec3(0, 3.5, 0).zRot(rotation * Mth.DEG_TO_RAD).xRot(-entity.getXRot() * Mth.DEG_TO_RAD).yRot(-entity.getYRot() * Mth.DEG_TO_RAD));
