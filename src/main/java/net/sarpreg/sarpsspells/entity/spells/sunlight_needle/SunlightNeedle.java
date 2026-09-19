@@ -118,7 +118,7 @@ public class SunlightNeedle extends AbstractMagicProjectile {
                     DamageSources.applyDamage(entity, this.damage, SarpySpellRegistry.SUNLIGHT_LANCE_SPELL.get().getDamageSource(this, getOwner()));
                 }
             }
-            this.playSound(SarpySoundRegistry.SUNLIGHT_NEEDLE_STRIKE.get(), 0.9f, .65f);
+            this.playSound(SarpySoundRegistry.SUNLIGHT_NEEDLE_STRIKE.get(), 0.7f, .65f);
             MagicManager.spawnParticles(level(), new BlastwaveParticleOptions(SchoolRegistry.HOLY.get().getTargetingColor(), 2.5f),
                     xOld, yOld, zOld, 1, 0, 0, 0, 0, true);
             MagicManager.spawnParticles(level(), ParticleTypes.ELECTRIC_SPARK, xOld, yOld, zOld, 10, 0, 0, 0, 1, false);
