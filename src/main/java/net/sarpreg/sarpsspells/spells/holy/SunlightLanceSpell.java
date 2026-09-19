@@ -20,6 +20,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
 import net.sarpreg.sarpsspells.SarpsSpellsMod;
 import net.sarpreg.sarpsspells.entity.spells.sunlight_lance.SunlightLanceProjectile;
+import net.sarpreg.sarpsspells.particle.AirBlastwaveParticleOptions;
 import net.sarpreg.sarpsspells.registries.SarpMobEffectRegistry;
 import net.sarpreg.sarpsspells.registries.SarpySoundRegistry;
 import net.sarpreg.sarpsspells.util.SarparticleHelper;
@@ -100,7 +101,7 @@ public class SunlightLanceSpell extends AbstractSpell {
 
         MagicManager.spawnParticles(level, SarparticleHelper.SUNSPARK, x, y + 1, z, 25, 0, .1, 0, 2, true);
         MagicManager.spawnParticles(level, SarparticleHelper.SUNSPARK, x, y + 1, z, 25, 0, .1, 0, .5, false);
-        MagicManager.spawnParticles(level, new BlastwaveParticleOptions(SchoolRegistry.HOLY.get().getTargetingColor(), 3),
+        MagicManager.spawnParticles(level, new BlastwaveParticleOptions(SchoolRegistry.HOLY.get().getTargetingColor(), 1.5f),
                 x, y, z, 1, 0, 0, 0, 0, true);
 
         SunlightLanceProjectile lance = new SunlightLanceProjectile(level, entity, getSpellPower(spellLevel, entity));

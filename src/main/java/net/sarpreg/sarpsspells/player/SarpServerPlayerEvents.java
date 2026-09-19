@@ -23,7 +23,6 @@ import io.redspace.ironsspellbooks.capabilities.magic.PocketDimensionManager;
 import io.redspace.ironsspellbooks.capabilities.magic.RecastResult;
 import io.redspace.ironsspellbooks.capabilities.magic.SummonManager;
 import io.redspace.ironsspellbooks.config.ServerConfigs;
-import io.redspace.ironsspellbooks.damage.DamageSources;
 import io.redspace.ironsspellbooks.damage.ISSDamageTypes;
 import io.redspace.ironsspellbooks.data.IronsDataStorage;
 import io.redspace.ironsspellbooks.datagen.DamageTypeTagGenerator;
@@ -59,6 +58,8 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.InteractionResultHolder;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.damagesource.DamageSources;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.*;
@@ -95,6 +96,7 @@ import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod.EventBusSubscriber;
 import net.sarpreg.sarpsspells.effect.AscendanceEffect;
+import net.sarpreg.sarpsspells.effect.LawOfCausalityEffect;
 import net.sarpreg.sarpsspells.effect.OccultMarkEffect;
 import net.sarpreg.sarpsspells.registries.SarpItemRegistry;
 import net.sarpreg.sarpsspells.registries.SarpMobEffectRegistry;
@@ -159,6 +161,11 @@ public class SarpServerPlayerEvents {
 //                    player.getCooldowns().addCooldown(ItemRegistry.INFERNAL_SORCERER_CHESTPLATE.get(), Utils.applyCooldownReduction(InfernalSorcererArmorItem.COOLDOWN_TICKS, player));
 //                }
             }
+        }
+        if (livingEntity.hasEffect(SarpMobEffectRegistry.LAW_OF_CAUSALITY.get()) &&
+                (!event.getSource().is(DamageTypeTags.IS_FALL) && !event.getSource().is(DamageTypeTags.IS_DROWNING) &&
+                 !event.getSource().is(DamageTypeTags.IS_FIRE) && !event.getSource().is(DamageTypeTags.IS_FREEZING))) {
+            LawOfCausalityEffect.ProcessHit(livingEntity);
         }
     }
 }

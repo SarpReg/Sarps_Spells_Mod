@@ -20,6 +20,8 @@
   "spell.sarps_spells.nihil.guide": "Tres. Duo. Unus.",
   "spell.sarps_spells.lions_claw": "Lion's Claw",
   "spell.sarps_spells.lions_claw.guide": "Somersault forwards, striking foes with armament.",
+  "spell.sarps_spells.law_of_causality": "Law of Causality",
+  "spell.sarps_spells.law_of_causality.guide": "Manifests a ring of causality that explodes upon receiving a number of hits.",
 
   "entity.sarps_spells.sunlight_lance": "Sunlight Lance",
   "entity.sarps_spells.sculk_tendril": "Sculk Tendril",
@@ -40,6 +42,7 @@
   "ui.sarps_spells.tentaclecount": "${getCount(spellLevel, caster)} Tentacles",
   "ui.sarps_spells.aow": "This spell is only castable when imbued to an item.",
   "ui.sarps_spells.meleespell": "Imbue Only",
+  "ui.sarps_spells.hits_to_trigger": "%d Hits to Trigger",
 
   "item.sarps_spells.sanguine_halberd.desc": "Dealing Blood Spell Damage adds a stack of Occult Mark to the creature up to 3 stacks.",
   "item.sarps_spells.sanguine_halberd.occult_mark.desc": "Casting Nihil in the vicinity of a marked entity will deal damage based on the amount of marks on them."

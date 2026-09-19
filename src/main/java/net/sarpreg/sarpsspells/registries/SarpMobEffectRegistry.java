@@ -23,4 +23,5 @@ public class SarpMobEffectRegistry {
     public static final RegistryObject<MobEffect> SCULK_RIPTIDE = MOB_EFFECT_DEFERRED_REGISTER.register("sculk_riptide", () -> new SculkRiptideEffect(MobEffectCategory.BENEFICIAL, 0x701908));
     public static final RegistryObject<MobEffect> DIVINE_MANTLE = MOB_EFFECT_DEFERRED_REGISTER.register("divine_mantle", () -> new DivineMantleEffect(MobEffectCategory.BENEFICIAL, 0xf0e067));
     public static final RegistryObject<MobEffect> MIST_FORM = MOB_EFFECT_DEFERRED_REGISTER.register("mist_form", () -> new MistFormEffect(MobEffectCategory.BENEFICIAL, 0xffffff));
+    public static final RegistryObject<MobEffect> LAW_OF_CAUSALITY = MOB_EFFECT_DEFERRED_REGISTER.register("law_of_causality", () -> new MistFormEffect(MobEffectCategory.BENEFICIAL, 0xf5e38c));
 }

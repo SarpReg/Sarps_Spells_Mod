@@ -107,7 +107,7 @@ public class LevitateSpell extends AbstractSpell {
         if (target instanceof EntityHitResult entityHit && entityHit.getEntity() instanceof LivingEntity livingTarget) {
             return livingTarget;
         } else {
-            return null;
+            return caster;
         }
     }
 

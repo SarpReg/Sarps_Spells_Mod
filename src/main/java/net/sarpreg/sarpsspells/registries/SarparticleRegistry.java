@@ -10,6 +10,7 @@ import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.RegistryObject;
 import net.sarpreg.sarpsspells.SarpsSpellsMod;
+import net.sarpreg.sarpsspells.particle.AirBlastwaveParticleOptions;
 import net.sarpreg.sarpsspells.particle.MeleeStrikeParticleOptions;
 
 import java.util.function.Supplier;
@@ -39,5 +40,11 @@ public class SarparticleRegistry {
     });
 
     public static final Supplier<SimpleParticleType> STARFALL_SMOKE_PARTICLE = PARTICLE_TYPES.register("starfall_smoke", () -> new SimpleParticleType(true));
+
+    public static final RegistryObject<ParticleType<AirBlastwaveParticleOptions>> AIR_BLASTWAVE_PARTICLE = PARTICLE_TYPES.register("air_blastwave", () -> new ParticleType<AirBlastwaveParticleOptions>(true, AirBlastwaveParticleOptions.DESERIALIZER) {
+        public Codec<AirBlastwaveParticleOptions> codec() {
+            return AirBlastwaveParticleOptions.CODEC;
+        }
+    });
 
 }
