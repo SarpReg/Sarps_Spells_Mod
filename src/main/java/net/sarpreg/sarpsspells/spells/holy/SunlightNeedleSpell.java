@@ -42,11 +42,11 @@ public class SunlightNeedleSpell extends AbstractSpell {
             .setMinRarity(SpellRarity.RARE)
             .setSchoolResource(SchoolRegistry.HOLY_RESOURCE)
             .setMaxLevel(5)
-            .setCooldownSeconds(13)
+            .setCooldownSeconds(1)
             .build();
 
     public SunlightNeedleSpell() {
-        this.manaCostPerLevel = 5;
+        this.manaCostPerLevel = 3;
         this.baseSpellPower = 2;
         this.spellPowerPerLevel = 1;
         this.castTime = 0;

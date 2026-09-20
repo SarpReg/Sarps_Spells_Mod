@@ -115,15 +115,18 @@ public class SunlightLanceSpell extends AbstractSpell {
         lance.setDamage(getSpellPower(spellLevel, entity));
         level.addFreshEntity(lance);
 
-        if (spellLevel == this.getMaxLevel()) {
-            var raycast = RaycastBuilder.begin(level, entity)
-                    .range(32)
-                    .checkForBlocks(true)
-                    .build();
-            int numberOfNeedles = Math.max((2 * spellLevel) - 4, 0);
-            for (int i = 0; i < 6; i++) {
+        var raycast = RaycastBuilder.begin(level, entity)
+                .range(32)
+                .checkForBlocks(true)
+                .build();
+        int numberOfNeedles = Math.max((2 * spellLevel) - 4, 0);
+        if (numberOfNeedles > 0) {
+            for (int i = 0; i < numberOfNeedles; i++) {
                 SunlightNeedle needle = new SunlightNeedle(level, entity);
-                int rotation = (360 / numberOfNeedles) / 2 * i - ((360 / numberOfNeedles) / 4) + 150;
+                int rotation = (360 / numberOfNeedles) / 2 * i - ((360 / numberOfNeedles) / 4) + 390 - (numberOfNeedles * 15);
+                if (numberOfNeedles == 4) {
+                    rotation -= 15;
+                }
                 needle.setDamage(getSpellPower(spellLevel, entity) / 4);
                 needle.setZRot(rotation);
                 Vec3 spawn = entity.getEyePosition().add(new Vec3(0, 3.5, 0).zRot(rotation * Mth.DEG_TO_RAD).xRot(-entity.getXRot() * Mth.DEG_TO_RAD).yRot(-entity.getYRot() * Mth.DEG_TO_RAD));

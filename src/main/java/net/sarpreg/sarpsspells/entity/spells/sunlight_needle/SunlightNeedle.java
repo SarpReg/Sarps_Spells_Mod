@@ -108,7 +108,7 @@ public class SunlightNeedle extends AbstractMagicProjectile {
         if (!this.level().isClientSide && !hit) {
             hit = true;
             impactParticles(xOld, yOld, zOld);
-            float explosionRadius = 5;
+            float explosionRadius = 2.5f;
             var explosionRadiusSqr = explosionRadius * explosionRadius;
             var entities = level().getEntities(this, this.getBoundingBox().inflate(explosionRadius));
             Vec3 losPoint = Utils.raycastForBlock(level(), this.position(), this.position().add(0, 2, 0), ClipContext.Fluid.NONE).getLocation();
