@@ -38,6 +38,7 @@ import net.minecraftforge.registries.RegistryObject;
 import net.sarpreg.sarpsspells.SarpsSpellsMod;
 import net.sarpreg.sarpsspells.item.weapons.SanguineTridentItem;
 import net.sarpreg.sarpsspells.item.weapons.SarpExtendedWeaponTier;
+import net.sarpreg.sarpsspells.item.weapons.SculkBossGreatswordItem;
 
 import java.util.Collection;
 import java.util.Optional;
@@ -56,6 +57,7 @@ public class SarpItemRegistry {
      */
 
     public static final RegistryObject<Item> SANGUINE_TRIDENT = ITEMS.register("sanguine_halberd", () -> new SanguineTridentItem(SarpExtendedWeaponTier.SANGUINE_TRIDENT, ItemPropertiesHelper.equipment().rarity(Rarity.EPIC)/*.attributes(ExtendedSwordItem.createAttributes(ExtendedWeaponTier.SPELLBREAKER))*/, SpellDataRegistryHolder.of(new SpellDataRegistryHolder((RegistryObject<AbstractSpell>) SarpySpellRegistry.NIHIL_COMBAT_ART, 1))));
+    public static final RegistryObject<Item> SCULK_BOSS_GREATSWORD = ITEMS.register("sculk_boss_greatsword", () -> new SculkBossGreatswordItem(SarpExtendedWeaponTier.SCULK_BOSS_GREATSWORD, ItemPropertiesHelper.equipment().rarity(Rarity.EPIC)/*.attributes(ExtendedSwordItem.createAttributes(ExtendedWeaponTier.SPELLBREAKER))*/, SpellDataRegistryHolder.of(new SpellDataRegistryHolder((RegistryObject<AbstractSpell>) SarpySpellRegistry.MASS_OF_SCULK_SPELL, 10))));
 
 
     public static Collection<RegistryObject<Item>> getSarpsItems() {

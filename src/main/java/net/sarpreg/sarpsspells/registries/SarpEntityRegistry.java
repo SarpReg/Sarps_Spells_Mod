@@ -1,5 +1,9 @@
 package net.sarpreg.sarpsspells.registries;
 
+import io.redspace.ironsspellbooks.IronsSpellbooks;
+import io.redspace.ironsspellbooks.entity.spells.ice_spike.IceSpikeEntity;
+import io.redspace.ironsspellbooks.entity.spells.icicle.IcicleProjectile;
+import io.redspace.ironsspellbooks.entity.spells.snowball.FrostField;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EntityType;
@@ -8,9 +12,14 @@ import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.RegistryObject;
 import net.sarpreg.sarpsspells.SarpsSpellsMod;
+import net.sarpreg.sarpsspells.entity.spells.echo_shard.EchoShardProjectile;
+import net.sarpreg.sarpsspells.entity.spells.sculk_mass.FieldOfDarkness;
+import net.sarpreg.sarpsspells.entity.spells.sculk_mass.SculkMass;
+import net.sarpreg.sarpsspells.entity.spells.sculk_spike.SculkSpikeEntity;
 import net.sarpreg.sarpsspells.entity.spells.sculk_tendril.SculkTendril;
 import net.sarpreg.sarpsspells.entity.spells.sunlight_lance.SunlightLanceProjectile;
 import net.sarpreg.sarpsspells.entity.spells.sunlight_needle.SunlightNeedle;
+import net.sarpreg.sarpsspells.entity.spells.zoltraak.ZoltraakVisualEntity;
 
 
 public class SarpEntityRegistry {
@@ -37,5 +46,35 @@ public class SarpEntityRegistry {
                     .sized(1f, 1.8f)
                     .clientTrackingRange(64)
                     .build(ResourceLocation.fromNamespaceAndPath(SarpsSpellsMod.MODID, "sculk_tendril").toString()));
+
+    public static final RegistryObject<EntityType<SculkSpikeEntity>> SCULK_SPIKE =
+            ENTITIES.register("sculk_spike", () -> EntityType.Builder.<SculkSpikeEntity>of(SculkSpikeEntity::new, MobCategory.MISC)
+                    .sized(2f, 2f)
+                    .clientTrackingRange(64)
+                    .build(ResourceLocation.fromNamespaceAndPath(SarpsSpellsMod.MODID, "sculk_spike").toString()));
+
+    public static final RegistryObject<EntityType<SculkMass>> SCULK_MASS =
+            ENTITIES.register("sculk_mass", () -> EntityType.Builder.<SculkMass>of(SculkMass::new, MobCategory.MISC)
+                    .sized(1f, 2f)
+                    .clientTrackingRange(64)
+                    .build(ResourceLocation.fromNamespaceAndPath(SarpsSpellsMod.MODID, "sculk_mass").toString()));
+
+    public static final RegistryObject<EntityType<FieldOfDarkness>> DARK_FIELD =
+            ENTITIES.register("dark_field", () -> EntityType.Builder.<FieldOfDarkness>of(FieldOfDarkness::new, MobCategory.MISC)
+                    .sized(4f, 1.2f)
+                    .clientTrackingRange(64)
+                    .build(ResourceLocation.fromNamespaceAndPath(SarpsSpellsMod.MODID, "dark_field").toString()));
+
+    public static final RegistryObject<EntityType<ZoltraakVisualEntity>> ZOLTRAAK =
+            ENTITIES.register("zoltraak", () -> EntityType.Builder.<ZoltraakVisualEntity>of(ZoltraakVisualEntity::new, MobCategory.MISC)
+                    .sized(4f, 1.2f)
+                    .clientTrackingRange(64)
+                    .build(ResourceLocation.fromNamespaceAndPath(SarpsSpellsMod.MODID, "zoltraak").toString()));
+
+    public static final RegistryObject<EntityType<EchoShardProjectile>> ECHO_SHARD_PROJECTILE =
+            ENTITIES.register("echo_shard", () -> EntityType.Builder.<EchoShardProjectile>of(EchoShardProjectile::new, MobCategory.MISC)
+                    .sized(.5f, .5f)
+                    .clientTrackingRange(64)
+                    .build(ResourceLocation.fromNamespaceAndPath(SarpsSpellsMod.MODID, "echo_shard").toString()));
 }
 

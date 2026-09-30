@@ -21,7 +21,9 @@
   "spell.sarps_spells.lions_claw": "Lion's Claw",
   "spell.sarps_spells.lions_claw.guide": "Somersault forwards, striking foes with armament.",
   "spell.sarps_spells.law_of_causality": "Law of Causality",
-  "spell.sarps_spells.law_of_causality.guide": "Manifests a ring of causality that explodes upon receiving a number of hits.",
+  "spell.sarps_spells.law_of_causality.guide": "Manifest a ring of causality that explodes upon receiving a number of hits.",
+  "spell.sarps_spells.mass_of_sculk": "Mass of Sculk",
+  "spell.sarps_spells.mass_of_sculk.guide": "Lob forward a writhing mass of sculk. The mass will spread to the ground, dealing damage and blinding creatures in a small area. Spikes will erupt from the area shortly after, dealing more damage.",
 
   "entity.sarps_spells.sunlight_lance": "Sunlight Lance",
   "entity.sarps_spells.sculk_tendril": "Sculk Tendril",

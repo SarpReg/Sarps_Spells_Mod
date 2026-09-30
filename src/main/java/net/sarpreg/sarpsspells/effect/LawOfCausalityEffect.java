@@ -7,6 +7,8 @@ import io.redspace.ironsspellbooks.damage.DamageSources;
 import io.redspace.ironsspellbooks.damage.SpellDamageSource;
 import io.redspace.ironsspellbooks.effect.ISyncedMobEffect;
 import io.redspace.ironsspellbooks.effect.MagicMobEffect;
+import io.redspace.ironsspellbooks.particle.BlastwaveParticleOptions;
+import io.redspace.ironsspellbooks.particle.SparkParticleOptions;
 import io.redspace.ironsspellbooks.registries.SoundRegistry;
 import io.redspace.ironsspellbooks.util.ParticleHelper;
 import net.minecraft.core.BlockPos;
@@ -26,7 +28,9 @@ import net.sarpreg.sarpsspells.registries.SarpySpellRegistry;
 import net.sarpreg.sarpsspells.spells.holy.LawOfCausalitySpell;
 import net.sarpreg.sarpsspells.util.SarparticleHelper;
 import org.jetbrains.annotations.Nullable;
+import org.joml.Vector3f;
 
+import java.util.List;
 import java.util.Map;
 import java.util.WeakHashMap;
 
@@ -64,6 +68,36 @@ public class LawOfCausalityEffect extends MagicMobEffect implements ISyncedMobEf
 
                 entity.removeEffect(SarpMobEffectRegistry.LAW_OF_CAUSALITY.get());
             }
+        }
+    }
+
+    @Override
+    public void applyEffectTick(LivingEntity livingEntity, int amplifier) {
+        var level = livingEntity.level();
+        if (level.isClientSide) {
+            return;
+        }
+        List<Entity> list = level.getEntities(livingEntity, livingEntity.getBoundingBox().inflate(.25, .5, .25));
+        boolean hit = false;
+        if (!hit &&
+                (!level.noCollision(livingEntity.getBoundingBox().move(livingEntity.getDeltaMovement()).move(livingEntity.getDeltaMovement().normalize().scale(0.1)).deflate(0.1)))) {
+            hit = true;
+        }
+        if (hit) {
+            var x = livingEntity.getX();
+            var y = livingEntity.getY();
+            var z = livingEntity.getZ();
+
+            for (int i = 0; i < 2; i++) {
+                Vec3 random = Utils.getRandomVec3(.2);
+                level.addParticle(new SparkParticleOptions(new Vector3f(.85f, .85f, .85f)), livingEntity.getRandomX(0.75), y + Utils.getRandomScaled(0.75), livingEntity.getRandomZ(0.75), random.x, random.y, random.z);
+            }
+
+            MagicManager.spawnParticles(level, ParticleTypes.POOF, x, y, z, 30, 0, 0, 0, 1, false);
+            //MagicManager.spawnParticles(level, ParticleHelper.FOG_CAMPFIRE_SMOKE, x, y, z, 2, .08, .08, .08, 0.3, false);
+            MagicManager.spawnParticles(level, new BlastwaveParticleOptions(new Vector3f(.85f, .85f, .85f), 3), x, y + .15f, z, 1, 0, 0, 0, 0, true);
+            level.playSound(null, x, y, z, SoundEvents.GENERIC_EXPLODE, livingEntity.getSoundSource(), 2, 0.8f);
+            livingEntity.removeEffect(this);
         }
     }
 

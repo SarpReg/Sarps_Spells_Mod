@@ -13,8 +13,14 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod.EventBusSubscriber;
 import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 import net.sarpreg.sarpsspells.SarpsSpellsMod;
+import net.sarpreg.sarpsspells.entity.spells.echo_shard.EchoShardRenderer;
+import net.sarpreg.sarpsspells.entity.spells.sculk_mass.SculkMass;
+import net.sarpreg.sarpsspells.entity.spells.sculk_mass.SculkMassRenderer;
+import net.sarpreg.sarpsspells.entity.spells.sculk_spike.SculkSpikeRenderer;
 import net.sarpreg.sarpsspells.entity.spells.sunlight_lance.SunlightLanceRenderer;
 import net.sarpreg.sarpsspells.entity.spells.sunlight_needle.SunlightNeedleRenderer;
+import net.sarpreg.sarpsspells.entity.spells.zoltraak.ZoltraakRenderer;
+import net.sarpreg.sarpsspells.particle.SculkParticle;
 import net.sarpreg.sarpsspells.particle.SunsparkParticle;
 import net.sarpreg.sarpsspells.registries.SarpEntityRegistry;
 import net.sarpreg.sarpsspells.registries.SarpMobEffectRegistry;
@@ -122,12 +128,19 @@ public class SClientSetup {
         event.registerEntityRenderer(SarpEntityRegistry.SUNLIGHT_LANCE_PROJECTILE.get(), SunlightLanceRenderer::new);
         event.registerEntityRenderer(EntityRegistry.THROWN_SPEAR.get(), ThrownSpearRenderer::new);
         event.registerEntityRenderer(SarpEntityRegistry.SUNLIGHT_NEEDLE.get(), SunlightNeedleRenderer::new);
+        event.registerEntityRenderer(SarpEntityRegistry.SCULK_SPIKE.get(), SculkSpikeRenderer::new);
+        event.registerEntityRenderer(SarpEntityRegistry.SCULK_MASS.get(), SculkMassRenderer::new);
+
+        event.registerEntityRenderer(SarpEntityRegistry.DARK_FIELD.get(), NoopRenderer::new);
+        event.registerEntityRenderer(SarpEntityRegistry.ZOLTRAAK.get(), ZoltraakRenderer::new);
+        event.registerEntityRenderer(SarpEntityRegistry.ECHO_SHARD_PROJECTILE.get(), EchoShardRenderer::new);
 
     }
 
     @SubscribeEvent
     public static void registerParticles(RegisterParticleProvidersEvent event) {
         event.registerSpriteSet(SarparticleRegistry.SUNSPARK_PARTICLE.get(), SunsparkParticle.Provider::new);
+        event.registerSpriteSet(SarparticleRegistry.SCULK_PARTICLE.get(), SculkParticle.Provider::new);
     }
 
     @SubscribeEvent

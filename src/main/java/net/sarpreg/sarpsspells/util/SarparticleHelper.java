@@ -11,5 +11,7 @@ public class SarparticleHelper {
     public static final ParticleOptions SUNSPARK = SarparticleRegistry.SUNSPARK_PARTICLE.get();
     public static final ParticleOptions STARFALL_SMOKE = SarparticleRegistry.STARFALL_SMOKE_PARTICLE.get();
     public static final ParticleOptions SCULK_TENTACLE_FOG = new FogParticleOptions(new Vector3f(0.0f, 0.075f, .13f), .4f);
+    public static final ParticleOptions BLOOD_FOG = new FogParticleOptions(new Vector3f(0.7f, 0.075f, .075f), .6f);
+    public static final ParticleOptions SCULK_PARTICLE = SarparticleRegistry.SCULK_PARTICLE.get();
 
 }

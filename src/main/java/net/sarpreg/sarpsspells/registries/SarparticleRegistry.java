@@ -47,4 +47,5 @@ public class SarparticleRegistry {
         }
     });
 
+    public static final Supplier<SimpleParticleType> SCULK_PARTICLE = PARTICLE_TYPES.register("sculk_particle", () -> new SimpleParticleType(false));
 }
