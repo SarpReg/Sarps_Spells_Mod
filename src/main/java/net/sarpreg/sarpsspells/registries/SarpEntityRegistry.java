@@ -12,6 +12,7 @@ import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.RegistryObject;
 import net.sarpreg.sarpsspells.SarpsSpellsMod;
+import net.sarpreg.sarpsspells.entity.mobs.sculk_knight.SculkKnight;
 import net.sarpreg.sarpsspells.entity.spells.echo_shard.EchoShardProjectile;
 import net.sarpreg.sarpsspells.entity.spells.sculk_mass.FieldOfDarkness;
 import net.sarpreg.sarpsspells.entity.spells.sculk_mass.SculkMass;
@@ -76,5 +77,12 @@ public class SarpEntityRegistry {
                     .sized(.5f, .5f)
                     .clientTrackingRange(64)
                     .build(ResourceLocation.fromNamespaceAndPath(SarpsSpellsMod.MODID, "echo_shard").toString()));
+
+    /*public static final RegistryObject<EntityType<SculkKnight>> SCULK_KNIGHT =
+            ENTITIES.register("sculk_knight", () -> EntityType.Builder.<SculkKnight>of(SculkKnight::new, MobCategory.MISC)
+                    .sized(.5f, .5f)
+                    .clientTrackingRange(64)
+                    .build(ResourceLocation.fromNamespaceAndPath(SarpsSpellsMod.MODID, "sculk_knight").toString()));
+    */
 }
 

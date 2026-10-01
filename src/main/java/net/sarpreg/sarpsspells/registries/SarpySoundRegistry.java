@@ -24,6 +24,12 @@ public class SarpySoundRegistry {
     public static RegistryObject<SoundEvent> LAW_OF_CAUSALITY_CAST = registerSoundEvent("law_of_causality_cast");
     public static RegistryObject<SoundEvent> SUNLIGHT_NEEDLE_CAST = registerSoundEvent("sunlight_needle_cast");
     public static RegistryObject<SoundEvent> SUNLIGHT_NEEDLE_STRIKE = registerSoundEvent("sunlight_needle_strike");
+    public static RegistryObject<SoundEvent> ECHO_SHARD_ECHO = registerSoundEvent("echo_shard_echo");
+    public static RegistryObject<SoundEvent> ECHO_SHARD_SHOOT = registerSoundEvent("echo_shard_shoot");
+    public static RegistryObject<SoundEvent> SCULK_MASS_CHARGE = registerSoundEvent("sculk_mass_charge");
+    public static RegistryObject<SoundEvent> SCULK_MASS_LAND = registerSoundEvent("sculk_mass_land");
+    public static RegistryObject<SoundEvent> SCULK_MASS_SHOOT = registerSoundEvent("sculk_mass_shoot");
+    public static RegistryObject<SoundEvent> SCULK_SPIKE_RISE = registerSoundEvent("sculk_spike_rise");
 
 
     private static RegistryObject<SoundEvent> registerSoundEvent(String name) {

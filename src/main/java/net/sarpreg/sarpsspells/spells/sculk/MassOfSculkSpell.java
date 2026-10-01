@@ -20,6 +20,7 @@ import net.minecraft.world.level.Level;
 import net.sarpreg.sarpsspells.SarpsSpellsMod;
 import net.sarpreg.sarpsspells.entity.spells.sculk_mass.SculkMass;
 import net.sarpreg.sarpsspells.registries.SarpySchoolRegistry;
+import net.sarpreg.sarpsspells.registries.SarpySoundRegistry;
 
 import java.util.List;
 import java.util.Optional;
@@ -72,12 +73,12 @@ public class MassOfSculkSpell extends AbstractSpell {
 
     @Override
     public Optional<SoundEvent> getCastStartSound() {
-        return Optional.of(SoundRegistry.ACID_ORB_CHARGE.get());
+        return Optional.of(SarpySoundRegistry.SCULK_MASS_CHARGE.get());
     }
 
     @Override
     public Optional<SoundEvent> getCastFinishSound() {
-        return Optional.of(SoundRegistry.ACID_ORB_CAST.get());
+        return Optional.of(SarpySoundRegistry.SCULK_MASS_SHOOT.get());
     }
 
     @Override

@@ -33,6 +33,7 @@ import net.sarpreg.sarpsspells.entity.spells.sculk_spike.SculkSpikeEntity;
 import net.sarpreg.sarpsspells.entity.spells.sculk_tendril.SculkTendril;
 import net.sarpreg.sarpsspells.registries.SarpEntityRegistry;
 import net.sarpreg.sarpsspells.registries.SarpySchoolRegistry;
+import net.sarpreg.sarpsspells.registries.SarpySoundRegistry;
 import net.sarpreg.sarpsspells.registries.SarpySpellRegistry;
 import net.sarpreg.sarpsspells.util.SarparticleHelper;
 
@@ -210,7 +211,7 @@ public class SculkMass extends AbstractMagicProjectile {
 
     @Override
     public Optional<Supplier<SoundEvent>> getImpactSound() {
-        return Optional.of(SoundRegistry.ACID_ORB_IMPACT);
+        return Optional.of(SarpySoundRegistry.SCULK_MASS_LAND);
     }
 
     @Override

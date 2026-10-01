@@ -40,5 +40,41 @@
     "sounds": [
       "sarps_spells:sunlight_needle_strike"
     ]
+  },
+
+  "echo_shard_echo": {
+    "sounds": [
+      "sarps_spells:echo_shard_echo"
+    ]
+  },
+
+  "echo_shard_shoot": {
+    "sounds": [
+      "sarps_spells:echo_shard_shoot"
+    ]
+  },
+
+  "sculk_mass_charge": {
+    "sounds": [
+      "sarps_spells:sculk_mass_charge"
+    ]
+  },
+
+  "sculk_mass_land": {
+    "sounds": [
+      "sarps_spells:sculk_mass_land"
+    ]
+  },
+
+  "sculk_mass_shoot": {
+    "sounds": [
+      "sarps_spells:sculk_mass_shoot"
+    ]
+  },
+
+  "sculk_spike_rise": {
+    "sounds": [
+      "sarps_spells:sculk_spike_rise"
+    ]
   }
 }

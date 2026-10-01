@@ -11,15 +11,18 @@ import io.redspace.ironsspellbooks.entity.spells.icicle.IcicleProjectile;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
 import net.sarpreg.sarpsspells.SarpsSpellsMod;
 import net.sarpreg.sarpsspells.entity.spells.echo_shard.EchoShardProjectile;
 import net.sarpreg.sarpsspells.registries.SarpySchoolRegistry;
+import net.sarpreg.sarpsspells.registries.SarpySoundRegistry;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
+import java.util.Optional;
 
 public class EchoShardSpell extends AbstractSpell {
     private final ResourceLocation spellId = ResourceLocation.fromNamespaceAndPath(SarpsSpellsMod.MODID, "echo_shard_throw");
@@ -57,6 +60,11 @@ public class EchoShardSpell extends AbstractSpell {
     @Override
     public SchoolType getSchoolType() {
         return SarpySchoolRegistry.SCULK.get();
+    }
+
+    @Override
+    public Optional<SoundEvent> getCastFinishSound() {
+        return Optional.of(SarpySoundRegistry.ECHO_SHARD_SHOOT.get());
     }
 
     @Override
