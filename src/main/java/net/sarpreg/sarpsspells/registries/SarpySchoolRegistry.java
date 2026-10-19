@@ -2,6 +2,7 @@ package net.sarpreg.sarpsspells.registries;
 
 import io.redspace.ironsspellbooks.IronsSpellbooks;
 import io.redspace.ironsspellbooks.api.registry.AttributeRegistry;
+import io.redspace.ironsspellbooks.api.registry.SchoolRegistry;
 import io.redspace.ironsspellbooks.api.spells.SchoolType;
 import io.redspace.ironsspellbooks.damage.ISSDamageTypes;
 import io.redspace.ironsspellbooks.registries.SoundRegistry;
@@ -16,58 +17,74 @@ import net.minecraft.tags.ItemTags;
 import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.IForgeRegistry;
 import net.minecraftforge.registries.RegistryBuilder;
 import net.minecraftforge.registries.RegistryObject;
 import net.sarpreg.sarpsspells.SarpsSpellsMod;
+import net.sarpreg.sarpsspells.damage.AASDamageTypes;
 
 import javax.annotation.Nullable;
 import java.util.List;
 import java.util.function.Supplier;
 
-public class SarpySchoolRegistry {
-    public static final ResourceKey<Registry<SchoolType>> SCHOOL_REGISTRY_KEY = ResourceKey.createRegistryKey(ResourceLocation.fromNamespaceAndPath(SarpsSpellsMod.MODID, "schools"));
-    private static final DeferredRegister<SchoolType> SCHOOLS = DeferredRegister.create(SCHOOL_REGISTRY_KEY, IronsSpellbooks.MODID);
-    public static final Supplier<IForgeRegistry<SchoolType>> REGISTRY = SCHOOLS.makeRegistry(() -> new RegistryBuilder<SchoolType>().disableSaving().disableOverrides());
+public class SarpySchoolRegistry extends SchoolRegistry {
+    private static final DeferredRegister<SchoolType> AAS_SCHOOLS = DeferredRegister.create(SCHOOL_REGISTRY_KEY, SarpsSpellsMod.MODID);
 
-    /**
-     * Register registry objects
-     */
-    public static void register(IEventBus eventBus) {
-        SCHOOLS.register(eventBus);
+    public static void register(IEventBus eventBus)
+    {
+        AAS_SCHOOLS.register(eventBus);
     }
 
     private static RegistryObject<SchoolType> registerSchool(SchoolType schoolType) {
-        return SCHOOLS.register(schoolType.getId().getPath(), () -> schoolType);
+        return AAS_SCHOOLS.register(schoolType.getId().getPath(), () -> schoolType);
     }
 
     public static SchoolType getSchool(ResourceLocation resourceLocation) {
         return REGISTRY.get().getValue(resourceLocation);
     }
+    /*public static final ResourceKey<Registry<SchoolType>> SCHOOL_REGISTRY_KEY = ResourceKey.createRegistryKey(ResourceLocation.fromNamespaceAndPath(SarpsSpellsMod.MODID, "schools"));
+    private static final DeferredRegister<SchoolType> SARP_SCHOOLS = DeferredRegister.create(SCHOOL_REGISTRY_KEY, SarpsSpellsMod.MODID);
+    //public static final Supplier<IForgeRegistry<SchoolType>> REGISTRY = SARP_SCHOOLS.makeRegistry(() -> new RegistryBuilder<SchoolType>().disableSaving().disableOverrides());
 
-    public static final ResourceLocation SCULK_RESOURCE = IronsSpellbooks.id("sculk");
-    public static final ResourceLocation COMBATART_RESOURCE = IronsSpellbooks.id("combatart");
-    public static final ResourceLocation FIRE_COMBATART_RESOURCE = IronsSpellbooks.id("fire_combatart");
-    public static final ResourceLocation ICE_COMBATART_RESOURCE = IronsSpellbooks.id("ice_combatart");
-    public static final ResourceLocation LIGHTNING_COMBATART_RESOURCE = IronsSpellbooks.id("lightning_combatart");
-    public static final ResourceLocation HOLY_COMBATART_RESOURCE = IronsSpellbooks.id("holy_combatart");
-    public static final ResourceLocation ENDER_COMBATART_RESOURCE = IronsSpellbooks.id("ender_combatart");
-    public static final ResourceLocation BLOOD_COMBATART_RESOURCE = IronsSpellbooks.id("blood_combatart");
-    public static final ResourceLocation EVOCATION_COMBATART_RESOURCE = IronsSpellbooks.id("evocation_combatart");
-    public static final ResourceLocation NATURE_COMBATART_RESOURCE = IronsSpellbooks.id("nature_combatart");
-    public static final ResourceLocation ELDRITCH_COMBATART_RESOURCE = IronsSpellbooks.id("eldritch_combatart");
+    /**
+     * Register registry objects
+     * /
+    public static void register(IEventBus eventBus) {
+        SARP_SCHOOLS.register(eventBus);
+    }
 
+    private static RegistryObject<SchoolType> registerSchool(SchoolType schoolType) {
+        return SARP_SCHOOLS.register(schoolType.getId().getPath(), () -> schoolType);
+    }
+
+    public static SchoolType getSchool(ResourceLocation resourceLocation) {
+        return REGISTRY.get().getValue(resourceLocation);
+    }
+    */
+
+    public static final ResourceLocation SCULK_RESOURCE = SarpsSpellsMod.id("sculk");
+    public static final ResourceLocation COMBATART_RESOURCE = SarpsSpellsMod.id("combatart");
+    public static final ResourceLocation FIRE_COMBATART_RESOURCE = SarpsSpellsMod.id("fire_combatart");
+    public static final ResourceLocation ICE_COMBATART_RESOURCE = SarpsSpellsMod.id("ice_combatart");
+    public static final ResourceLocation LIGHTNING_COMBATART_RESOURCE = SarpsSpellsMod.id("lightning_combatart");
+    public static final ResourceLocation HOLY_COMBATART_RESOURCE = SarpsSpellsMod.id("holy_combatart");
+    public static final ResourceLocation ENDER_COMBATART_RESOURCE = SarpsSpellsMod.id("ender_combatart");
+    public static final ResourceLocation BLOOD_COMBATART_RESOURCE = SarpsSpellsMod.id("blood_combatart");
+    public static final ResourceLocation EVOCATION_COMBATART_RESOURCE = SarpsSpellsMod.id("evocation_combatart");
+    public static final ResourceLocation NATURE_COMBATART_RESOURCE = SarpsSpellsMod.id("nature_combatart");
+    public static final ResourceLocation ELDRITCH_COMBATART_RESOURCE = SarpsSpellsMod.id("eldritch_combatart");
 
 
     public static final RegistryObject<SchoolType> SCULK = registerSchool(new SchoolType(
             SCULK_RESOURCE,
-            ModTags.ELDRITCH_FOCUS,
+            net.sarpreg.sarpsspells.util.ModTags.SCULK_FOCUS,
             Component.translatable("school.sarps_spells.sculk").withStyle(Style.EMPTY.withColor(0x15646f)),
             SarpttributeRegistry.SCULK_SPELL_POWER,
             SarpttributeRegistry.SCULK_MAGIC_RESIST,
             SoundRegistry.EVOCATION_CAST,
-            ISSDamageTypes.ELDRITCH_MAGIC
+            AASDamageTypes.SCULK_MAGIC
     ));
 
     public static final RegistryObject<SchoolType> COMBATART = registerSchool(new SchoolType(

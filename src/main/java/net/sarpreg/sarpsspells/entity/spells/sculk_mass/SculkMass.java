@@ -35,6 +35,7 @@ import net.sarpreg.sarpsspells.registries.SarpEntityRegistry;
 import net.sarpreg.sarpsspells.registries.SarpySchoolRegistry;
 import net.sarpreg.sarpsspells.registries.SarpySoundRegistry;
 import net.sarpreg.sarpsspells.registries.SarpySpellRegistry;
+import net.sarpreg.sarpsspells.util.DelayedActionHandler;
 import net.sarpreg.sarpsspells.util.SarparticleHelper;
 
 import java.util.Optional;
@@ -55,7 +56,7 @@ public class SculkMass extends AbstractMagicProjectile {
 
     int rendLevel;
     int rendDuration;
-
+    private final int DELAY_TICKS = 20;
 
     public int getRendLevel() {
         return rendLevel;
@@ -110,8 +111,7 @@ public class SculkMass extends AbstractMagicProjectile {
         }
         this.discardHelper(hitresult);
 
-        ScheduledExecutorService delayedAttack = Executors.newScheduledThreadPool(1);
-        delayedAttack.schedule(() -> summonSpikes(Utils.moveToRelativeGroundLevel(level(), hitresult.getLocation(), 2)), 1, TimeUnit.SECONDS);
+        new DelayedActionHandler().scheduleAction(DELAY_TICKS, () -> summonSpikes(Utils.moveToRelativeGroundLevel(level(), hitresult.getLocation(), 2)));
     }
 
     public void summonSpikes(Vec3 location) {

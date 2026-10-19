@@ -1,9 +1,5 @@
 package net.sarpreg.sarpsspells.registries;
 
-import io.redspace.ironsspellbooks.IronsSpellbooks;
-import io.redspace.ironsspellbooks.entity.spells.ice_spike.IceSpikeEntity;
-import io.redspace.ironsspellbooks.entity.spells.icicle.IcicleProjectile;
-import io.redspace.ironsspellbooks.entity.spells.snowball.FrostField;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EntityType;
@@ -12,7 +8,7 @@ import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.RegistryObject;
 import net.sarpreg.sarpsspells.SarpsSpellsMod;
-import net.sarpreg.sarpsspells.entity.mobs.sculk_knight.SculkKnight;
+import net.sarpreg.sarpsspells.entity.mobs.SummonedWarden;
 import net.sarpreg.sarpsspells.entity.spells.echo_shard.EchoShardProjectile;
 import net.sarpreg.sarpsspells.entity.spells.sculk_mass.FieldOfDarkness;
 import net.sarpreg.sarpsspells.entity.spells.sculk_mass.SculkMass;
@@ -56,7 +52,7 @@ public class SarpEntityRegistry {
 
     public static final RegistryObject<EntityType<SculkMass>> SCULK_MASS =
             ENTITIES.register("sculk_mass", () -> EntityType.Builder.<SculkMass>of(SculkMass::new, MobCategory.MISC)
-                    .sized(1f, 2f)
+                    .sized(1f, 1.2f)
                     .clientTrackingRange(64)
                     .build(ResourceLocation.fromNamespaceAndPath(SarpsSpellsMod.MODID, "sculk_mass").toString()));
 
@@ -77,6 +73,13 @@ public class SarpEntityRegistry {
                     .sized(.5f, .5f)
                     .clientTrackingRange(64)
                     .build(ResourceLocation.fromNamespaceAndPath(SarpsSpellsMod.MODID, "echo_shard").toString()));
+
+    public static final RegistryObject<EntityType<SummonedWarden>> SUMMONED_WARDEN =
+            ENTITIES.register("summoned_warden", () -> EntityType.Builder.<SummonedWarden>of(SummonedWarden::new, MobCategory.MISC)
+                    .sized(.9f, 2.9f)
+                    .clientTrackingRange(64)
+                    .fireImmune()
+                    .build(ResourceLocation.fromNamespaceAndPath(SarpsSpellsMod.MODID, "summoned_warden").toString()));
 
     /*public static final RegistryObject<EntityType<SculkKnight>> SCULK_KNIGHT =
             ENTITIES.register("sculk_knight", () -> EntityType.Builder.<SculkKnight>of(SculkKnight::new, MobCategory.MISC)

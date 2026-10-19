@@ -35,7 +35,7 @@ public class EchoShardSpell extends AbstractSpell {
     private final DefaultConfig defaultConfig = new DefaultConfig()
             .setMinRarity(SpellRarity.COMMON)
             .setSchoolResource(SarpySchoolRegistry.SCULK_RESOURCE)
-            .setMaxLevel(10)
+            .setMaxLevel(5)
             .setCooldownSeconds(1)
             .build();
 
@@ -57,10 +57,10 @@ public class EchoShardSpell extends AbstractSpell {
         return defaultConfig;
     }
 
-    @Override
+    /*@Override
     public SchoolType getSchoolType() {
         return SarpySchoolRegistry.SCULK.get();
-    }
+    }*/
 
     @Override
     public Optional<SoundEvent> getCastFinishSound() {

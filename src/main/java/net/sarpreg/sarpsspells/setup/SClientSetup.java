@@ -3,9 +3,7 @@ package net.sarpreg.sarpsspells.setup;
 import io.redspace.ironsspellbooks.entity.spells.thrown_spear.ThrownSpearRenderer;
 import io.redspace.ironsspellbooks.registries.EntityRegistry;
 import io.redspace.ironsspellbooks.render.*;
-import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.entity.*;
-import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.player.Player;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.*;
@@ -14,7 +12,6 @@ import net.minecraftforge.fml.common.Mod.EventBusSubscriber;
 import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 import net.sarpreg.sarpsspells.SarpsSpellsMod;
 import net.sarpreg.sarpsspells.entity.spells.echo_shard.EchoShardRenderer;
-import net.sarpreg.sarpsspells.entity.spells.sculk_mass.SculkMass;
 import net.sarpreg.sarpsspells.entity.spells.sculk_mass.SculkMassRenderer;
 import net.sarpreg.sarpsspells.entity.spells.sculk_spike.SculkSpikeRenderer;
 import net.sarpreg.sarpsspells.entity.spells.sunlight_lance.SunlightLanceRenderer;
@@ -26,8 +23,6 @@ import net.sarpreg.sarpsspells.registries.SarpEntityRegistry;
 import net.sarpreg.sarpsspells.registries.SarpMobEffectRegistry;
 import net.sarpreg.sarpsspells.registries.SarparticleRegistry;
 import net.sarpreg.sarpsspells.render.SChargeSpellLayer;
-
-import java.util.Map;
 
 import static net.sarpreg.sarpsspells.effect.AscendanceEffect.ASCENDANCE_TEXTURE;
 
@@ -134,6 +129,7 @@ public class SClientSetup {
         event.registerEntityRenderer(SarpEntityRegistry.DARK_FIELD.get(), NoopRenderer::new);
         event.registerEntityRenderer(SarpEntityRegistry.ZOLTRAAK.get(), ZoltraakRenderer::new);
         event.registerEntityRenderer(SarpEntityRegistry.ECHO_SHARD_PROJECTILE.get(), EchoShardRenderer::new);
+        event.registerEntityRenderer(SarpEntityRegistry.SUMMONED_WARDEN.get(), WardenRenderer::new);
 
     }
 

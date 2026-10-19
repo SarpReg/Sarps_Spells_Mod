@@ -2,12 +2,15 @@ package net.sarpreg.sarpsspells.registries;
 
 import io.redspace.ironsspellbooks.api.registry.SpellRegistry;
 import io.redspace.ironsspellbooks.api.spells.AbstractSpell;
+import io.redspace.ironsspellbooks.spells.lightning.ThunderStepSpell;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.registries.DeferredRegister;
 import net.sarpreg.sarpsspells.SarpsSpellsMod;
 import net.sarpreg.sarpsspells.spells.blood.BloodExplosionSpell;
+import net.sarpreg.sarpsspells.spells.blood.SanguinePorcupineSpell;
 import net.sarpreg.sarpsspells.spells.evocation.ZoltraakSpell;
 import net.sarpreg.sarpsspells.spells.holy.*;
+import net.sarpreg.sarpsspells.spells.melee.basic.LionsClawCombatArt;
 import net.sarpreg.sarpsspells.spells.melee.blood.NihilCombatArt;
 import net.sarpreg.sarpsspells.spells.sculk.*;
 
@@ -40,6 +43,7 @@ public class SarpySpellRegistry {
 
     // BLOOD
     public static final Supplier<AbstractSpell> BLOOD_EXPLOSION_SPELL = registerSpell(new BloodExplosionSpell());
+    public static final Supplier<AbstractSpell> SANGUINE_PORCUPINE_SPELL = registerSpell(new SanguinePorcupineSpell());
 
     // EVOCATION
     public static final Supplier<AbstractSpell> ZOLTRAAK_SPELL = registerSpell(new ZoltraakSpell());
@@ -51,11 +55,14 @@ public class SarpySpellRegistry {
 
     // SCULK
     public static final Supplier<AbstractSpell> ECHO_SHARD_SPELL = registerSpell(new EchoShardSpell());
+    public static final Supplier<AbstractSpell> ECHO_SHOTGUN_SPELL = registerSpell(new EchoShotgunSpell());
     public static final Supplier<AbstractSpell> MASS_OF_SCULK_SPELL = registerSpell(new MassOfSculkSpell());
     public static final Supplier<AbstractSpell> SHRIEK_SPELL = registerSpell(new ShriekSpell());
+    public static final Supplier<AbstractSpell> SOUND_STAB_SPELL = registerSpell(new SoundBladeStabSpell());
+    //public static final Supplier<AbstractSpell> SUMMON_WARDEN_SPELL = registerSpell(new SummonWardenSpell());
 
     // ASH OF WAR REGISTRY BELOW
 
-    //public static final Supplier<AbstractSpell> LIONS_CLAW_COMBAT_ART = registerSpell(new LionsClawCombatArt());
+    public static final Supplier<AbstractSpell> LIONS_CLAW_COMBAT_ART = registerSpell(new LionsClawCombatArt());
     public static final Supplier<AbstractSpell> NIHIL_COMBAT_ART = registerSpell(new NihilCombatArt());
 }

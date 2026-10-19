@@ -16,10 +16,14 @@ import net.sarpreg.sarpsspells.registries.SarpttributeRegistry;
 
 import java.util.function.Supplier;
 
+import static java.util.stream.Stream.empty;
+
 public class SarpExtendedWeaponTier implements Tier, IronsWeaponTier {
 
     public static ExtendedWeaponTier SANGUINE_TRIDENT = new ExtendedWeaponTier(9051, 9, -2.9f, 9, /*BlockTags.INCORRECT_FOR_DIAMOND_TOOL,*/ () -> Ingredient.of(Items.DIAMOND), new AttributeContainer(AttributeRegistry.CAST_TIME_REDUCTION, .15, AttributeModifier.Operation.MULTIPLY_BASE), new AttributeContainer(AttributeRegistry.BLOOD_SPELL_POWER, .1, AttributeModifier.Operation.MULTIPLY_BASE));
     public static ExtendedWeaponTier SCULK_BOSS_GREATSWORD = new ExtendedWeaponTier(9051, 12, -3f, 11, /*BlockTags.INCORRECT_FOR_DIAMOND_TOOL,*/ () -> Ingredient.of(Items.NETHERITE_INGOT), new AttributeContainer(SarpttributeRegistry.SCULK_MAGIC_RESIST, .15, AttributeModifier.Operation.MULTIPLY_BASE));
+
+    public static ExtendedWeaponTier HOLY_SUMMONED_MACE = new ExtendedWeaponTier(50, 8, -2.7f, 0, () -> Ingredient.of(Items.COMMAND_BLOCK), new AttributeContainer(AttributeRegistry.HOLY_SPELL_POWER, .05, AttributeModifier.Operation.MULTIPLY_BASE));
 
     int uses;
     float damage;
@@ -30,6 +34,16 @@ public class SarpExtendedWeaponTier implements Tier, IronsWeaponTier {
     AttributeContainer[] attributes;
 
     public SarpExtendedWeaponTier(int uses, float damage, float speed, int enchantmentValue, /*TagKey<Block> incorrectBlocksForDrops,*/ Supplier<Ingredient> repairIngredient, AttributeContainer... attributes) {
+        this.uses = uses;
+        this.damage = damage;
+        this.speed = speed;
+        this.enchantmentValue = enchantmentValue;
+//        this.incorrectBlocksForDrops = incorrectBlocksForDrops;
+        this.repairIngredient = repairIngredient;
+        this.attributes = attributes;
+    }
+
+    public SarpExtendedWeaponTier(int uses, float damage, float speed, int enchantmentValue, /*TagKey<Block> incorrectBlocksForDrops,*/ Supplier<Ingredient> repairIngredient) {
         this.uses = uses;
         this.damage = damage;
         this.speed = speed;

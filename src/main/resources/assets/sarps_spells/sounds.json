@@ -48,6 +48,12 @@
     ]
   },
 
+  "echo_shard_land": {
+    "sounds": [
+      "sarps_spells:echo_shard_land"
+    ]
+  },
+
   "echo_shard_shoot": {
     "sounds": [
       "sarps_spells:echo_shard_shoot"

@@ -3,6 +3,7 @@ package net.sarpreg.sarpsspells.spells.evocation;
 import io.redspace.ironsspellbooks.IronsSpellbooks;
 import io.redspace.ironsspellbooks.api.config.DefaultConfig;
 import io.redspace.ironsspellbooks.api.magic.MagicData;
+import io.redspace.ironsspellbooks.api.registry.AttributeRegistry;
 import io.redspace.ironsspellbooks.api.registry.SchoolRegistry;
 import io.redspace.ironsspellbooks.api.spells.AbstractSpell;
 import io.redspace.ironsspellbooks.api.spells.CastSource;
@@ -26,6 +27,7 @@ import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.sarpreg.sarpsspells.SarpsSpellsMod;
 import net.sarpreg.sarpsspells.entity.spells.zoltraak.ZoltraakVisualEntity;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
 import java.util.Optional;
@@ -33,32 +35,36 @@ import java.util.Optional;
 public class ZoltraakSpell extends AbstractSpell {
     private final ResourceLocation spellId = ResourceLocation.fromNamespaceAndPath(SarpsSpellsMod.MODID, "zoltraak");
     private final DefaultConfig defaultConfig = new DefaultConfig()
-            .setMinRarity(SpellRarity.COMMON)
-            .setSchoolResource(SchoolRegistry.ICE_RESOURCE)
-            .setMaxLevel(5)
-            .setCooldownSeconds(15)
+            .setMinRarity(SpellRarity.LEGENDARY)
+            .setSchoolResource(SchoolRegistry.EVOCATION_RESOURCE)
+            .setMaxLevel(1)
+            .setCooldownSeconds(150)
             .build();
 
     @Override
     public List<MutableComponent> getUniqueInfo(int spellLevel, LivingEntity caster) {
         return List.of(
-                Component.translatable("ui.irons_spellbooks.damage", Utils.stringTruncation(getDamage(spellLevel, caster), 2)),
-                Component.translatable("ui.irons_spellbooks.freeze_time", Utils.timeFromTicks(getFreezeTime(spellLevel, caster), 2)),
+                Component.translatable("ui.sarps_spells.base_damage", Utils.stringTruncation(getDamage(spellLevel, caster), 2)),
                 Component.translatable("ui.irons_spellbooks.distance", Utils.stringTruncation(getRange(spellLevel, caster), 1))
         );
     }
 
     public ZoltraakSpell() {
-        this.manaCostPerLevel = 15;
+        this.manaCostPerLevel = 9999;
         this.baseSpellPower = 6;
-        this.spellPowerPerLevel = 1;
-        this.castTime = 0;
-        this.baseManaCost = 25;
+        this.spellPowerPerLevel = 0;
+        this.castTime = 20;
+        this.baseManaCost = 160;
+    }
+
+    @Override
+    public int getRecastCount(int spellLevel, @Nullable LivingEntity entity) {
+        return spellLevel;
     }
 
     @Override
     public CastType getCastType() {
-        return CastType.INSTANT;
+        return CastType.LONG;
     }
 
     @Override
@@ -90,9 +96,14 @@ public class ZoltraakSpell extends AbstractSpell {
                 .build();
         level.addFreshEntity(new ZoltraakVisualEntity(level, entity.getEyePosition(), hitResult.getLocation(), entity));
         if (hitResult.getType() == HitResult.Type.ENTITY) {
-            Entity target = ((EntityHitResult) hitResult).getEntity();
-            //Set freeze time right here because it scales off of level and power
-            DamageSources.applyDamage(target, getDamage(spellLevel, entity), getDamageSource(entity).setFreezeTicks(target.getTicksRequiredToFreeze() + getFreezeTime(spellLevel, entity)));
+            var target = ((EntityHitResult) hitResult).getEntity();
+            if (target instanceof LivingEntity) {
+                LivingEntity newTarget = (LivingEntity) target;
+                var victimMaxMana = newTarget.getAttributeValue(AttributeRegistry.MAX_MANA.get());
+                var victimBaseMana = newTarget.getAttributeBaseValue(AttributeRegistry.MAX_MANA.get());
+                float dmg = (float) (getDamage(spellLevel, entity) + ((victimMaxMana - victimBaseMana) / 20));
+                DamageSources.applyDamage(target, dmg, getDamageSource(entity));
+            }
             MagicManager.spawnParticles(level, ParticleHelper.ICY_FOG, hitResult.getLocation().x, target.getY(), hitResult.getLocation().z, 4, 0, 0, 0, .3, true);
         } else if (hitResult.getType() == HitResult.Type.BLOCK) {
             MagicManager.spawnParticles(level, ParticleHelper.ICY_FOG, hitResult.getLocation().x, hitResult.getLocation().y, hitResult.getLocation().z, 4, 0, 0, 0, .3, true);
@@ -106,7 +117,7 @@ public class ZoltraakSpell extends AbstractSpell {
     }
 
     private float getDamage(int spellLevel, LivingEntity caster) {
-        return 3 + getSpellPower(spellLevel, caster) * 1.5f;
+        return 9;
     }
 
     private int getFreezeTime(int spellLevel, LivingEntity caster) {

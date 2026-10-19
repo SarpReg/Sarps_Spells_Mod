@@ -39,7 +39,7 @@ public class MassOfSculkSpell extends AbstractSpell {
     private final DefaultConfig defaultConfig = new DefaultConfig()
             .setMinRarity(SpellRarity.COMMON)
             .setSchoolResource(SarpySchoolRegistry.SCULK_RESOURCE)
-            .setMaxLevel(8)
+            .setMaxLevel(5)
             .setCooldownSeconds(15)
             .build();
 

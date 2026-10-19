@@ -3,13 +3,7 @@ package net.sarpreg.sarpsspells.render;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
-import io.redspace.ironsspellbooks.api.registry.SpellRegistry;
 import io.redspace.ironsspellbooks.entity.mobs.abstract_spell_casting_mob.AbstractSpellCastingMob;
-import io.redspace.ironsspellbooks.entity.spells.fire_arrow.FireArrowRenderer;
-import io.redspace.ironsspellbooks.entity.spells.lightning_lance.LightningLanceRenderer;
-import io.redspace.ironsspellbooks.entity.spells.magic_arrow.MagicArrowRenderer;
-import io.redspace.ironsspellbooks.entity.spells.poison_arrow.PoisonArrowRenderer;
-import io.redspace.ironsspellbooks.entity.spells.spectral_hammer.SpectralHammerRenderer;
 import io.redspace.ironsspellbooks.player.ClientMagicData;
 import io.redspace.ironsspellbooks.util.DefaultBipedBoneIdents;
 import net.minecraft.client.model.HumanoidModel;
@@ -19,6 +13,7 @@ import net.minecraft.client.renderer.entity.RenderLayerParent;
 import net.minecraft.client.renderer.entity.layers.RenderLayer;
 import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.entity.LivingEntity;
+import net.sarpreg.sarpsspells.entity.spells.sound_blade.SoundBladeRenderer;
 import net.sarpreg.sarpsspells.entity.spells.sunlight_lance.SunlightLanceRenderer;
 import net.sarpreg.sarpsspells.registries.SarpySpellRegistry;
 import software.bernie.geckolib.cache.object.BakedGeoModel;
@@ -48,7 +43,11 @@ public class SChargeSpellLayer {
     }
 
     private static <T extends LivingEntity> void handleRender(PoseStack poseStack, MultiBufferSource bufferSource, int pPackedLight, T entity, String spellId, boolean offhand) {
-        if (spellId.equals(SarpySpellRegistry.SUNLIGHT_LANCE_SPELL.get().getSpellId())) {
+        if (spellId.equals(SarpySpellRegistry.SOUND_STAB_SPELL.get().getSpellId())) {
+            poseStack.translate((double) ((float) (offhand ? -1 : 1) / 32.0F) - .125, .5, 0);
+            poseStack.mulPose(Axis.YP.rotationDegrees(180.0F));
+            SoundBladeRenderer.renderModel(poseStack, bufferSource, 0);
+        } else if (spellId.equals(SarpySpellRegistry.SUNLIGHT_LANCE_SPELL.get().getSpellId())) {
             poseStack.translate((double) ((float) (offhand ? -1 : 1) / 32.0F) - .125, .5, 0);
             poseStack.mulPose(Axis.YP.rotationDegrees(180.0F));
             SunlightLanceRenderer.renderModel(poseStack, bufferSource, entity.tickCount);

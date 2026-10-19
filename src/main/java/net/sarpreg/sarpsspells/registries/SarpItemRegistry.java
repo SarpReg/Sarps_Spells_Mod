@@ -42,6 +42,7 @@ import net.sarpreg.sarpsspells.item.weapons.SculkBossGreatswordItem;
 
 import java.util.Collection;
 import java.util.Optional;
+import java.util.function.Function;
 
 public class SarpItemRegistry {
 
@@ -56,11 +57,21 @@ public class SarpItemRegistry {
      * Spell items
      */
 
+    public static final RegistryObject<Item> SCULK_SPELL_BOOK = registerItem("sculk_spell_book", (properties) -> new SpellBook(12, properties.stacksTo(1).rarity(Rarity.UNCOMMON).fireResistant())
+            .withSpellbookAttributes(new AttributeContainer(SarpttributeRegistry.SCULK_SPELL_POWER, .10, AttributeModifier.Operation.MULTIPLY_BASE), new AttributeContainer(AttributeRegistry.MAX_MANA, 200, AttributeModifier.Operation.ADDITION)));
     public static final RegistryObject<Item> SANGUINE_TRIDENT = ITEMS.register("sanguine_halberd", () -> new SanguineTridentItem(SarpExtendedWeaponTier.SANGUINE_TRIDENT, ItemPropertiesHelper.equipment().rarity(Rarity.EPIC)/*.attributes(ExtendedSwordItem.createAttributes(ExtendedWeaponTier.SPELLBREAKER))*/, SpellDataRegistryHolder.of(new SpellDataRegistryHolder((RegistryObject<AbstractSpell>) SarpySpellRegistry.NIHIL_COMBAT_ART, 1))));
     public static final RegistryObject<Item> SCULK_BOSS_GREATSWORD = ITEMS.register("sculk_boss_greatsword", () -> new SculkBossGreatswordItem(SarpExtendedWeaponTier.SCULK_BOSS_GREATSWORD, ItemPropertiesHelper.equipment().rarity(Rarity.EPIC)/*.attributes(ExtendedSwordItem.createAttributes(ExtendedWeaponTier.SPELLBREAKER))*/, SpellDataRegistryHolder.of(new SpellDataRegistryHolder((RegistryObject<AbstractSpell>) SarpySpellRegistry.MASS_OF_SCULK_SPELL, 10))));
+    public static final RegistryObject<Item> HOLY_SUMMONED_MACE = ITEMS.register("holy_summoned_mace", () -> new ExtendedSwordItem(SarpExtendedWeaponTier.HOLY_SUMMONED_MACE, ItemPropertiesHelper.equipment().rarity(Rarity.COMMON)/*.attributes(ExtendedSwordItem.createAttributes(ExtendedWeaponTier.SPELLBREAKER))*/));
+    //public static final RegistryObject<Item> HOLY_SUMMONED_MACE = ITEMS.register("holy_summoned_mace", () -> new MagicSwordItem(SarpExtendedWeaponTier.HOLY_SUMMONED_MACE, ItemPropertiesHelper.equipment().rarity(Rarity.UNCOMMON)/*.attributes(ExtendedSwordItem.createAttributes(ExtendedWeaponTier.SPELLBREAKER))*/, SpellDataRegistryHolder.of(new SpellDataRegistryHolder(SpellRegistry.COUNTERSPELL_SPELL, 1))));
 
+    public static final RegistryObject<Item> SCULK_RUNE = registerItem("sculk_rune", Item::new);
 
-    public static Collection<RegistryObject<Item>> getSarpsItems() {
-        return ITEMS.getEntries();
+    public static final RegistryObject<Item> SCULK_UPGRADE_ORB = registerItem("sculk_upgrade_orb", (properties) -> new UpgradeOrbItem(properties.rarity(Rarity.UNCOMMON).fireResistant()
+            , SarpUpgradeOrbTypeRegistry.SCULK_SPELL_POWER
+            //        .component(ComponentRegistry.UPGRADE_ORB_TYPE, UpgradeOrbTypeRegistry.FIRE_SPELL_POWER)
+    ));
+
+    private static <T extends Item> RegistryObject<T> registerItem(String name, Function<Item.Properties, T> itemFactory) {
+        return ITEMS.register(name, () -> itemFactory.apply(new Item.Properties()));
     }
 }

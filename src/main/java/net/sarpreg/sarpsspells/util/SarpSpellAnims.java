@@ -14,6 +14,8 @@ public class SarpSpellAnims {
     public static final AnimationHolder ANIMATION_NIHIL_CAST = new AnimationHolder(SarpsSpellsMod.id("nihil_cast"), true);
     public static final AnimationHolder ANIMATION_LAW_OF_REGRESSION_CAST = new AnimationHolder(SarpsSpellsMod.id("law_of_regression_cast"), true);
     public static final AnimationHolder ANIMATION_LAW_OF_REGRESSION_PREPARE = new AnimationHolder(SarpsSpellsMod.id("law_of_regression_prepare"), true);
+    public static final AnimationHolder ANIMATION_SOUND_STAB_CAST = new AnimationHolder(SarpsSpellsMod.id("sound_stab_cast"), true);
+    public static final AnimationHolder ANIMATION_SOUND_STAB_PREPARE = new AnimationHolder(SarpsSpellsMod.id("sound_stab_prepare"), true);
 
 
 }
