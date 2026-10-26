@@ -57,6 +57,11 @@ public class EchoShardSpell extends AbstractSpell {
         return defaultConfig;
     }
 
+    @Override
+    public boolean allowLooting() {
+        return true;
+    }
+
     /*@Override
     public SchoolType getSchoolType() {
         return SarpySchoolRegistry.SCULK.get();
@@ -78,7 +83,7 @@ public class EchoShardSpell extends AbstractSpell {
         icicle.setPos(entity.position().add(0, entity.getEyeHeight() - icicle.getBoundingBox().getYsize() * .5f, 0));
         icicle.shoot(entity.getLookAngle());
         icicle.setDamage(getDamage(spellLevel, entity));
-        icicle.setNoGravity(true);
+        //icicle.setNoGravity(true);
         world.addFreshEntity(icicle);
         super.onCast(world, spellLevel, entity, castSource, playerMagicData);
     }

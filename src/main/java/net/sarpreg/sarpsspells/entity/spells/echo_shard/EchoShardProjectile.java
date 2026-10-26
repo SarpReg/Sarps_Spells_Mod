@@ -51,7 +51,7 @@ public class EchoShardProjectile extends AbstractMagicProjectile {
 
     public EchoShardProjectile(EntityType<? extends EchoShardProjectile> entityType, Level level) {
         super(entityType, level);
-        this.setNoGravity(true);
+        //this.setNoGravity(true);
     }
 
     public EchoShardProjectile(Level levelIn, LivingEntity shooter) {

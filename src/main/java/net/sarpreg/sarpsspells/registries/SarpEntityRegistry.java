@@ -1,5 +1,9 @@
 package net.sarpreg.sarpsspells.registries;
 
+import io.redspace.ironsspellbooks.IronsSpellbooks;
+import io.redspace.ironsspellbooks.entity.spells.shield.ShieldEntity;
+import io.redspace.ironsspellbooks.entity.spells.wall_of_fire.WallOfFireEntity;
+import io.redspace.ironsspellbooks.entity.spells.wisp.WispEntity;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EntityType;
@@ -9,11 +13,14 @@ import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.RegistryObject;
 import net.sarpreg.sarpsspells.SarpsSpellsMod;
 import net.sarpreg.sarpsspells.entity.mobs.SummonedWarden;
+import net.sarpreg.sarpsspells.entity.spells.defend_shield.DefendShieldEntity;
 import net.sarpreg.sarpsspells.entity.spells.echo_shard.EchoShardProjectile;
 import net.sarpreg.sarpsspells.entity.spells.sculk_mass.FieldOfDarkness;
 import net.sarpreg.sarpsspells.entity.spells.sculk_mass.SculkMass;
+import net.sarpreg.sarpsspells.entity.spells.sculk_soul.SculkSoulEntity;
 import net.sarpreg.sarpsspells.entity.spells.sculk_spike.SculkSpikeEntity;
 import net.sarpreg.sarpsspells.entity.spells.sculk_tendril.SculkTendril;
+import net.sarpreg.sarpsspells.entity.spells.soulspear.SoulspearProjectile;
 import net.sarpreg.sarpsspells.entity.spells.sunlight_lance.SunlightLanceProjectile;
 import net.sarpreg.sarpsspells.entity.spells.sunlight_needle.SunlightNeedle;
 import net.sarpreg.sarpsspells.entity.spells.zoltraak.ZoltraakVisualEntity;
@@ -80,6 +87,24 @@ public class SarpEntityRegistry {
                     .clientTrackingRange(64)
                     .fireImmune()
                     .build(ResourceLocation.fromNamespaceAndPath(SarpsSpellsMod.MODID, "summoned_warden").toString()));
+
+    public static final RegistryObject<EntityType<SculkSoulEntity>> SCULK_SOUL =
+            ENTITIES.register("sculk_soul", () -> EntityType.Builder.<SculkSoulEntity>of(SculkSoulEntity::new, MobCategory.MISC)
+                    .sized(.5f, .5f)
+                    .clientTrackingRange(64)
+                    .build(ResourceLocation.fromNamespaceAndPath(SarpsSpellsMod.MODID, "sculk_soul").toString()));
+
+    public static final RegistryObject<EntityType<SoulspearProjectile>> SOULSPEAR =
+            ENTITIES.register("soulspear", () -> EntityType.Builder.<SoulspearProjectile>of(SoulspearProjectile::new, MobCategory.MISC)
+                    .sized(1.25f, 1.25f)
+                    .clientTrackingRange(64)
+                    .build(ResourceLocation.fromNamespaceAndPath(SarpsSpellsMod.MODID, "soulspear").toString()));
+
+    public static final RegistryObject<EntityType<DefendShieldEntity>> DEFEND_SHIELD_ENTITY =
+            ENTITIES.register("defend_shield", () -> EntityType.Builder.<DefendShieldEntity>of(DefendShieldEntity::new, MobCategory.MISC)
+                    .sized(1f, 1f)
+                    .clientTrackingRange(64)
+                    .build(ResourceLocation.fromNamespaceAndPath(SarpsSpellsMod.MODID, "defend_shield").toString()));
 
     /*public static final RegistryObject<EntityType<SculkKnight>> SCULK_KNIGHT =
             ENTITIES.register("sculk_knight", () -> EntityType.Builder.<SculkKnight>of(SculkKnight::new, MobCategory.MISC)

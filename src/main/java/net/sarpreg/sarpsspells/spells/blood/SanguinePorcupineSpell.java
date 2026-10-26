@@ -83,14 +83,14 @@ public class SanguinePorcupineSpell extends AbstractSpell {
         Vector3f edge = new Vector3f(0.4f, 0f, 0f);
         //this is immaculately stupid
         MagicManager.spawnParticles(world, new BlastwaveParticleOptions(edge, radius * 1.02f), entity.getX(), entity.getY() + .15f, entity.getZ(), 1, 0, 0, 0, 0, true);
-        MagicManager.spawnParticles(world, ParticleHelper.WISP, entity.getX(), entity.getY() + 1, entity.getZ(), 180, .25, .25, .25, 0.7f + radius * .1f, false);
+        MagicManager.spawnParticles(world, ParticleHelper.BLOOD, entity.getX(), entity.getY() + 1, entity.getZ(), 180, .25, .25, .25, 0.7f + radius * .1f, false);
         CameraShakeManager.addCameraShake(new CameraShakeData(world, 30, entity.position(), radius * 2));
 
         Vec3 start = entity.getBoundingBox().getCenter();
         world.getEntities(entity, entity.getBoundingBox().inflate(radius, radius, radius), (target) -> !DamageSources.isFriendlyFireBetween(target, entity) && Utils.hasLineOfSight(world, entity, target, true)).forEach(target -> {
             if (target instanceof LivingEntity livingEntity && canHit(entity, target) && livingEntity.distanceToSqr(entity) < radius * radius) {
                 Vec3 dest = livingEntity.getBoundingBox().getCenter();
-                MagicManager.spawnParticles(world, ParticleHelper.CLEANSE_PARTICLE, livingEntity.getX(), livingEntity.getY() + livingEntity.getBbHeight() / 2, livingEntity.getZ(), 40, livingEntity.getBbWidth() / 3, livingEntity.getBbHeight() / 3, livingEntity.getBbWidth() / 3, 0.1, false);
+                MagicManager.spawnParticles(world, ParticleHelper.BLOOD, livingEntity.getX(), livingEntity.getY() + livingEntity.getBbHeight() / 2, livingEntity.getZ(), 40, livingEntity.getBbWidth() / 3, livingEntity.getBbHeight() / 3, livingEntity.getBbWidth() / 3, 0.1, false);
                 MagicManager.spawnParticles(world, ParticleHelper.FIRE, livingEntity.getX(), livingEntity.getY() + livingEntity.getBbHeight() / 2, livingEntity.getZ(), 5, livingEntity.getBbWidth() / 3, livingEntity.getBbHeight() / 3, livingEntity.getBbWidth() / 3, 0.1, false);
                 DamageSources.applyDamage(target, damage, getDamageSource(entity));
                 target.setSecondsOnFire(5);

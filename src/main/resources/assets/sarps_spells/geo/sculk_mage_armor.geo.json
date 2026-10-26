@@ -37,7 +37,6 @@
 					"parent": "bipedBody",
 					"pivot": [0, 24, 0],
 					"cubes": [
-						{"origin": [-4, 12, -2], "size": [8, 12, 4], "inflate": 0.49, "uv": [0, 17]},
 						{"origin": [-4, 12, -2], "size": [8, 12, 4], "inflate": 1, "uv": [25, 17]},
 						{
 							"origin": [-4, 10.85, -2],
@@ -54,6 +53,14 @@
 						},
 						{"origin": [-0.15, 3.6, -2], "size": [4, 9, 4], "inflate": 0.99, "pivot": [4.85, 12.1, 0], "rotation": [0, 0, -12.5], "uv": [51, 17]},
 						{"origin": [-3.85, 3.6, -2], "size": [4, 9, 4], "inflate": 0.99, "pivot": [-4.85, 12.1, 0], "rotation": [0, 0, 12.5], "uv": [51, 17], "mirror": true}
+					]
+				},
+				{
+					"name": "armorLeggingTorsoLayer",
+					"parent": "bipedBody",
+					"pivot": [0, 24, 0],
+					"cubes": [
+						{"origin": [-4, 12, -2], "size": [8, 12, 4], "inflate": 0.49, "uv": [0, 17]}
 					]
 				},
 				{

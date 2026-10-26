@@ -128,7 +128,7 @@ public class BloomOfSculkSpell extends AbstractSpell {
             ));
             entity.hurtMarked = true;
 
-            entity.addEffect(new MobEffectInstance(SarpMobEffectRegistry.SCULK_RIPTIDE.get(), 10, getDamage(spellLevel, entity), false, false, false));
+            //entity.addEffect(new MobEffectInstance(SarpMobEffectRegistry.SCULK_RIPTIDE.get(), 10, getDamage(spellLevel, entity), false, false, false));
             entity.invulnerableTime = 20;
             playerMagicData.getSyncedData().setSpinAttackType(SpinAttackType.RIPTIDE);
         }

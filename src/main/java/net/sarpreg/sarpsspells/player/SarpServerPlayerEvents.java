@@ -96,6 +96,7 @@ import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod.EventBusSubscriber;
 import net.sarpreg.sarpsspells.effect.AscendanceEffect;
+import net.sarpreg.sarpsspells.effect.BarrierOfSoulsEffect;
 import net.sarpreg.sarpsspells.effect.LawOfCausalityEffect;
 import net.sarpreg.sarpsspells.effect.OccultMarkEffect;
 import net.sarpreg.sarpsspells.registries.SarpItemRegistry;
@@ -120,8 +121,10 @@ public class SarpServerPlayerEvents {
             if (livingEntity.hasEffect(SarpMobEffectRegistry.ASCENDANCE.get())) {
                 if (AscendanceEffect.doEffect(livingEntity, event.getSource())) {
                     event.setCanceled(true);
-                    return;
                 }
+            }
+            if (livingEntity.hasEffect(SarpMobEffectRegistry.BARRIER_OF_SOULS.get())) {
+                BarrierOfSoulsEffect.doEffect(livingEntity, event.getSource());
             }
         }
     }

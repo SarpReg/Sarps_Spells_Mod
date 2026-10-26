@@ -74,12 +74,11 @@ public class EchoShotgunSpell extends AbstractSpell {
 
     @Override
     public void onCast(Level world, int spellLevel, LivingEntity entity, CastSource castSource, MagicData playerMagicData) {
-        Random rand = new Random();
         EchoShardProjectile mainicicle = new EchoShardProjectile(world, entity);
         mainicicle.setPos(entity.position().add(0, entity.getEyeHeight() - mainicicle.getBoundingBox().getYsize() * .5f, 0));
         mainicicle.shoot(entity.getLookAngle());
         mainicicle.setDamage(getDamage(spellLevel, entity));
-        mainicicle.setNoGravity(true);
+        //mainicicle.setNoGravity(true);
         world.addFreshEntity(mainicicle);
         for (int i = 0; i < 2 * spellLevel; i++) {
             EchoShardProjectile icicle = new EchoShardProjectile(world, entity);
@@ -87,7 +86,7 @@ public class EchoShotgunSpell extends AbstractSpell {
             icicle.shoot(entity.getLookAngle().offsetRandom(RandomSource.create(), 0.45f));
             icicle.setDamage(getDamage(spellLevel, entity));
             //icicle.setCursorHoming(true);
-            icicle.setNoGravity(true);
+            //icicle.setNoGravity(true);
             world.addFreshEntity(icicle);
         }
         super.onCast(world, spellLevel, entity, castSource, playerMagicData);

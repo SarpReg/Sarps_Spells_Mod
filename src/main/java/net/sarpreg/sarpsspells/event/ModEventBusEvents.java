@@ -7,6 +7,7 @@ import net.minecraftforge.fml.common.Mod;
 import net.sarpreg.sarpsspells.SarpsSpellsMod;
 import net.sarpreg.sarpsspells.entity.mobs.SummonedWarden;
 import net.sarpreg.sarpsspells.entity.mobs.sculk_knight.SculkKnight;
+import net.sarpreg.sarpsspells.entity.spells.sculk_soul.SculkSoulEntity;
 import net.sarpreg.sarpsspells.entity.spells.sculk_tendril.SculkTendril;
 import net.sarpreg.sarpsspells.registries.SarpEntityRegistry;
 
@@ -17,6 +18,7 @@ public class ModEventBusEvents {
     public static void registerAttributes(EntityAttributeCreationEvent event) {
         event.put(SarpEntityRegistry.SCULK_TENDRIL.get(), SculkTendril.createAttributes().build());
         event.put(SarpEntityRegistry.SUMMONED_WARDEN.get(), SummonedWarden.createAttributes().build());
+        event.put(SarpEntityRegistry.SCULK_SOUL.get(), SculkSoulEntity.prepareAttributes().build());
         //event.put(SarpEntityRegistry.SCULK_KNIGHT.get(), SculkKnight.prepareAttributes().build());
     }
 }

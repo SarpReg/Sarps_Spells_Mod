@@ -36,6 +36,7 @@ import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.RegistryObject;
 import net.sarpreg.sarpsspells.SarpsSpellsMod;
+import net.sarpreg.sarpsspells.item.armor.SculkMageArmorItem;
 import net.sarpreg.sarpsspells.item.weapons.SanguineTridentItem;
 import net.sarpreg.sarpsspells.item.weapons.SarpExtendedWeaponTier;
 import net.sarpreg.sarpsspells.item.weapons.SculkBossGreatswordItem;
@@ -71,7 +72,18 @@ public class SarpItemRegistry {
             //        .component(ComponentRegistry.UPGRADE_ORB_TYPE, UpgradeOrbTypeRegistry.FIRE_SPELL_POWER)
     ));
 
+    public static final RegistryObject<Item> SCULK_MAGE_HELMET = registerItem("sculk_mage_helmet", (properties) -> new SculkMageArmorItem(ArmorItem.Type.HELMET, properties.stacksTo(1)/*.durability(ArmorItem.Type.HELMET.getDurability(37))*/));
+    public static final RegistryObject<Item> SCULK_MAGE_CHESTPLATE = registerItem("sculk_mage_chestplate", (properties) -> new SculkMageArmorItem(ArmorItem.Type.CHESTPLATE, properties.stacksTo(1)/*.durability(ArmorItem.Type.CHESTPLATE.getDurability(37))*/));
+    public static final RegistryObject<Item> SCULK_MAGE_LEGGINGS = registerItem("sculk_mage_leggings", (properties) -> new SculkMageArmorItem(ArmorItem.Type.LEGGINGS, properties.stacksTo(1)/*.durability(ArmorItem.Type.LEGGINGS.getDurability(37))*/));
+    public static final RegistryObject<Item> SCULK_MAGE_BOOTS = registerItem("sculk_mage_boots", (properties) -> new SculkMageArmorItem(ArmorItem.Type.BOOTS, properties.stacksTo(1)/*.durability(ArmorItem.Type.BOOTS.getDurability(37))*/));
+
+
+
     private static <T extends Item> RegistryObject<T> registerItem(String name, Function<Item.Properties, T> itemFactory) {
         return ITEMS.register(name, () -> itemFactory.apply(new Item.Properties()));
+    }
+
+    public static Collection<RegistryObject<Item>> getSarpsItems() {
+        return ITEMS.getEntries();
     }
 }

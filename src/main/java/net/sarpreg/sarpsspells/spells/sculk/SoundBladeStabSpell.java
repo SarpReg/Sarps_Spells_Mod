@@ -23,19 +23,24 @@ import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LightningBolt;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.monster.Creeper;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.sarpreg.sarpsspells.SarpsSpellsMod;
 import net.sarpreg.sarpsspells.registries.SarpySchoolRegistry;
+import net.sarpreg.sarpsspells.registries.SarpySoundRegistry;
 import net.sarpreg.sarpsspells.util.DelayedActionHandler;
 import net.sarpreg.sarpsspells.util.SarpSpellAnims;
+import org.jetbrains.annotations.Nullable;
 import org.joml.Vector3f;
 
 import java.util.List;
@@ -79,6 +84,17 @@ public class SoundBladeStabSpell extends AbstractSpell {
     }
 
     @Override
+    public boolean canBeInterrupted(Player player) {
+        return false;
+    }
+
+    @Override
+    public int getEffectiveCastTime(int spellLevel, @Nullable LivingEntity entity) {
+        //due to melee animation timing, we do not want cast time attribute to affect this spell
+        return getCastTime(spellLevel);
+    }
+
+    @Override
     public DefaultConfig getDefaultConfig() {
         return defaultConfig;
     }
@@ -95,28 +111,37 @@ public class SoundBladeStabSpell extends AbstractSpell {
 
     @Override
     public Optional<SoundEvent> getCastStartSound() {
-        return Optional.of(SoundRegistry.SHOCKWAVE_PREPARE.get());
+        return Optional.of(SarpySoundRegistry.SOUND_STAB_PREPARE.get());
     }
 
     @Override
     public Optional<SoundEvent> getCastFinishSound() {
-        return Optional.of(SoundRegistry.SHOCKWAVE_CAST.get());
+        return Optional.empty();
     }
 
     @Override
     public void onCast(Level level, int spellLevel, LivingEntity entity, CastSource castSource, MagicData playerMagicData) {
         Vec3 pos = entity.position();
         MagicManager.spawnParticles(level, ParticleTypes.SONIC_BOOM, pos.x(), pos.y() + entity.getBbHeight() / 2, pos.z(), 10, entity.getBbWidth() / 3, entity.getBbHeight() / 3, entity.getBbWidth() / 3, 0.1, false);
-        soundBlast(level, spellLevel, entity, castSource, playerMagicData, getRadius(spellLevel, entity) * 0.5f, pos);
+        soundBlast(level, spellLevel, entity, castSource, playerMagicData, getRadius(spellLevel, entity) * 0.5f, pos, 1);
 
-        new DelayedActionHandler().scheduleAction(40, () -> soundBlast(level, spellLevel, entity, castSource, playerMagicData, getRadius(spellLevel, entity) * 0.6f, pos));
+        new DelayedActionHandler().scheduleAction(40, () -> soundBlast(level, spellLevel, entity, castSource, playerMagicData, getRadius(spellLevel, entity) * 0.6f, pos, 2));
 
-        new DelayedActionHandler().scheduleAction(100, () -> soundBlast(level, spellLevel, entity, castSource, playerMagicData, getRadius(spellLevel, entity) * 0.8f, pos));
+        new DelayedActionHandler().scheduleAction(100, () -> soundBlast(level, spellLevel, entity, castSource, playerMagicData, getRadius(spellLevel, entity) * 0.8f, pos, 3));
 
         super.onCast(level, spellLevel, entity, castSource, playerMagicData);
     }
 
-    private void soundBlast(Level level, int spellLevel, LivingEntity entity, CastSource castSource, MagicData playerMagicData, float radius, Vec3 pos) {
+    private void soundBlast(Level level, int spellLevel, LivingEntity entity, CastSource castSource, MagicData playerMagicData, float radius, Vec3 pos, int blastCount) {
+
+        if (blastCount == 1) {
+            level.playSound(null, new BlockPos(new Vec3i((int) pos.x(), (int) pos.y(), (int) pos.z())), SarpySoundRegistry.SOUND_STAB_BLAST1.get(), SoundSource.NEUTRAL, 2f, 1f);
+        } else if (blastCount == 2) {
+            level.playSound(null, new BlockPos(new Vec3i((int) pos.x(), (int) pos.y(), (int) pos.z())), SarpySoundRegistry.SOUND_STAB_BLAST2.get(), SoundSource.NEUTRAL, 2f, 1f);
+        } else if (blastCount == 3) {
+            level.playSound(null, new BlockPos(new Vec3i((int) pos.x(), (int) pos.y(), (int) pos.z())), SarpySoundRegistry.SOUND_STAB_BLAST3.get(), SoundSource.NEUTRAL, 2f, 1f);
+        }
+
         //this is immaculately stupid
         MagicManager.spawnParticles(level, new BlastwaveParticleOptions(new Vector3f(0.082f, 0.392f, 0.435f), radius), pos.x(), pos.y() + .15f, pos.z(), 1, 0, 0, 0, 0, true);
         //MagicManager.spawnParticles(level, new BlastwaveParticleOptions(new Vector3f(0.082f * 0.7f, 0.392f * 0.7f, 0.435f * 0.7f), radius - 1), pos.x(), pos.y() + .149f, pos.z(), 1, 0, 0, 0, 0, true);

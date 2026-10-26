@@ -47,8 +47,6 @@ public class LawOfCausalityEffect extends MagicMobEffect implements ISyncedMobEf
                 entity.addEffect(new MobEffectInstance(SarpMobEffectRegistry.LAW_OF_CAUSALITY.get(), previous.getDuration(),
                         previous.getAmplifier() + 1, previous.isAmbient(), previous.isVisible(), previous.showIcon()));
             } else {
-                // TODO: blow the fuck up
-
                 float damage = (float) damageFor(entity);
                 entity.level().getEntities(entity, entity.getBoundingBox().inflate(6, 6, 6), (target) -> !DamageSources.isFriendlyFireBetween(target, entity) && Utils.hasLineOfSight(entity.level(), entity, target, true)).forEach(target -> {
                     if (target instanceof LivingEntity livingEntity && canHit(entity, target) && livingEntity.distanceToSqr(entity) < 6 * 6) {

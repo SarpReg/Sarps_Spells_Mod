@@ -82,5 +82,41 @@
     "sounds": [
       "sarps_spells:sculk_spike_rise"
     ]
+  },
+
+  "sound_stab_prepare": {
+    "sounds": [
+      "sarps_spells:sound_stab_prepare"
+    ]
+  },
+
+  "sound_stab_blast1": {
+    "sounds": [
+      "sarps_spells:sound_stab_blast1"
+    ]
+  },
+
+  "sound_stab_blast2": {
+    "sounds": [
+      "sarps_spells:sound_stab_blast2"
+    ]
+  },
+
+  "sound_stab_blast3": {
+    "sounds": [
+      "sarps_spells:sound_stab_blast3"
+    ]
+  },
+
+  "sonic_blink": {
+    "sounds": [
+      "sarps_spells:sonic_blink"
+    ]
+  },
+
+  "barrier_of_souls_cast": {
+    "sounds": [
+      "sarps_spells:barrier_of_souls_cast"
+    ]
   }
 }

@@ -80,7 +80,7 @@ public class ShriekSpell extends AbstractSpell {
 
     @Override
     public Optional<SoundEvent> getCastStartSound() {
-        return Optional.of(SoundEvents.SCULK_CLICKING);
+        return Optional.empty();
     }
 
     @Override
@@ -130,4 +130,8 @@ public class ShriekSpell extends AbstractSpell {
         return (int) getSpellPower(spellLevel, caster);
     }
 
+    @Override
+    public AnimationHolder getCastStartAnimation() {
+        return AnimationHolder.pass();
+    }
 }

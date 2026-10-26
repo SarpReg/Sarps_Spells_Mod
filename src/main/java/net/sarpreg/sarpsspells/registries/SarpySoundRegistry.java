@@ -31,6 +31,12 @@ public class SarpySoundRegistry {
     public static RegistryObject<SoundEvent> SCULK_MASS_LAND = registerSoundEvent("sculk_mass_land");
     public static RegistryObject<SoundEvent> SCULK_MASS_SHOOT = registerSoundEvent("sculk_mass_shoot");
     public static RegistryObject<SoundEvent> SCULK_SPIKE_RISE = registerSoundEvent("sculk_spike_rise");
+    public static RegistryObject<SoundEvent> SOUND_STAB_PREPARE = registerSoundEvent("sound_stab_prepare");
+    public static RegistryObject<SoundEvent> SOUND_STAB_BLAST1 = registerSoundEvent("sound_stab_blast1");
+    public static RegistryObject<SoundEvent> SOUND_STAB_BLAST2 = registerSoundEvent("sound_stab_blast2");
+    public static RegistryObject<SoundEvent> SOUND_STAB_BLAST3 = registerSoundEvent("sound_stab_blast3");
+    public static RegistryObject<SoundEvent> SONIC_BLINK = registerSoundEvent("sonic_blink");
+    public static RegistryObject<SoundEvent> BARRIER_OF_SOULS_CAST = registerSoundEvent("barrier_of_souls_cast");
 
 
     private static RegistryObject<SoundEvent> registerSoundEvent(String name) {

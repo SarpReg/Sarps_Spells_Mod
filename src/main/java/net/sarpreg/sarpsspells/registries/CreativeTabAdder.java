@@ -17,5 +17,14 @@ public class CreativeTabAdder {
             event.accept(SarpItemRegistry.SCULK_UPGRADE_ORB.get());
             event.accept(SarpItemRegistry.SCULK_RUNE.get());
         }
+
+        if (event.getTabKey() == CreativeTabRegistry.EQUIPMENT_TAB.getKey()) {
+            // Add your custom item to the tab
+            event.accept(SarpItemRegistry.SCULK_SPELL_BOOK.get());
+            event.accept(SarpItemRegistry.SCULK_MAGE_HELMET.get());
+            event.accept(SarpItemRegistry.SCULK_MAGE_CHESTPLATE.get());
+            event.accept(SarpItemRegistry.SCULK_MAGE_LEGGINGS.get());
+            event.accept(SarpItemRegistry.SCULK_MAGE_BOOTS.get());
+        }
     }
 }

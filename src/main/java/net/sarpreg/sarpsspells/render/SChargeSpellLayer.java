@@ -13,6 +13,7 @@ import net.minecraft.client.renderer.entity.RenderLayerParent;
 import net.minecraft.client.renderer.entity.layers.RenderLayer;
 import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.entity.LivingEntity;
+import net.sarpreg.sarpsspells.entity.spells.soulspear.SoulspearRenderer;
 import net.sarpreg.sarpsspells.entity.spells.sound_blade.SoundBladeRenderer;
 import net.sarpreg.sarpsspells.entity.spells.sunlight_lance.SunlightLanceRenderer;
 import net.sarpreg.sarpsspells.registries.SarpySpellRegistry;
@@ -51,6 +52,10 @@ public class SChargeSpellLayer {
             poseStack.translate((double) ((float) (offhand ? -1 : 1) / 32.0F) - .125, .5, 0);
             poseStack.mulPose(Axis.YP.rotationDegrees(180.0F));
             SunlightLanceRenderer.renderModel(poseStack, bufferSource, entity.tickCount);
+        } else if (spellId.equals(SarpySpellRegistry.SOULSPEAR_SPELL.get().getSpellId())) {
+            poseStack.translate((double) ((float) (offhand ? -1 : 1) / 32.0F) - .125, .5, 0);
+            poseStack.mulPose(Axis.YP.rotationDegrees(180.0F));
+            SoulspearRenderer.renderModel(poseStack, bufferSource, entity.tickCount / 8);
         }
     }
 

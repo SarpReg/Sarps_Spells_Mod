@@ -12,6 +12,7 @@ import net.minecraftforge.registries.RegistryObject;
 import net.sarpreg.sarpsspells.SarpsSpellsMod;
 import net.sarpreg.sarpsspells.particle.AirBlastwaveParticleOptions;
 import net.sarpreg.sarpsspells.particle.MeleeStrikeParticleOptions;
+import net.sarpreg.sarpsspells.particle.SoulfireSlashParticleOptions;
 
 import java.util.function.Supplier;
 
@@ -48,4 +49,13 @@ public class SarparticleRegistry {
     });
 
     public static final Supplier<SimpleParticleType> SCULK_PARTICLE = PARTICLE_TYPES.register("sculk_particle", () -> new SimpleParticleType(false));
+
+    public static final Supplier<ParticleType<SoulfireSlashParticleOptions>> SOULFIRE_SLASH_PARTICLE = PARTICLE_TYPES.register("soulfire_slash", () -> new ParticleType<>(true, SoulfireSlashParticleOptions.DESERIALIZER) {
+        public Codec<SoulfireSlashParticleOptions> codec() {
+            return SoulfireSlashParticleOptions.CODEC;
+        }
+    });
+
+    public static final Supplier<SimpleParticleType> SOULFIRE_PARTICLE = PARTICLE_TYPES.register("soul_fire", () -> new SimpleParticleType(false));
+    public static final Supplier<SimpleParticleType> BRIGHTSOUL_PARTICLE = PARTICLE_TYPES.register("bright_sculk_soul", () -> new SimpleParticleType(false));
 }

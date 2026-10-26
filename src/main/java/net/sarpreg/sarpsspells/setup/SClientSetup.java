@@ -1,8 +1,18 @@
 package net.sarpreg.sarpsspells.setup;
 
+import io.redspace.ironsspellbooks.entity.spells.shield.ShieldModel;
+import io.redspace.ironsspellbooks.entity.spells.shield.ShieldRenderer;
 import io.redspace.ironsspellbooks.entity.spells.thrown_spear.ThrownSpearRenderer;
+import io.redspace.ironsspellbooks.item.SpellBook;
+import io.redspace.ironsspellbooks.particle.FlameStrikeParticle;
 import io.redspace.ironsspellbooks.registries.EntityRegistry;
+import io.redspace.ironsspellbooks.registries.ItemRegistry;
+import io.redspace.ironsspellbooks.registries.MobEffectRegistry;
+import io.redspace.ironsspellbooks.registries.ParticleRegistry;
 import io.redspace.ironsspellbooks.render.*;
+import net.minecraft.client.model.HumanoidModel;
+import net.minecraft.client.model.geom.builders.CubeDeformation;
+import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.client.renderer.entity.*;
 import net.minecraft.world.entity.player.Player;
 import net.minecraftforge.api.distmarker.Dist;
@@ -11,20 +21,32 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod.EventBusSubscriber;
 import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 import net.sarpreg.sarpsspells.SarpsSpellsMod;
+import net.sarpreg.sarpsspells.entity.spells.defend_shield.DefendShieldModel;
+import net.sarpreg.sarpsspells.entity.spells.defend_shield.DefendShieldRenderer;
 import net.sarpreg.sarpsspells.entity.spells.echo_shard.EchoShardRenderer;
 import net.sarpreg.sarpsspells.entity.spells.sculk_mass.SculkMassRenderer;
+import net.sarpreg.sarpsspells.entity.spells.sculk_soul.SculkSoulRenderer;
 import net.sarpreg.sarpsspells.entity.spells.sculk_spike.SculkSpikeRenderer;
+import net.sarpreg.sarpsspells.entity.spells.soulspear.SoulspearRenderer;
 import net.sarpreg.sarpsspells.entity.spells.sunlight_lance.SunlightLanceRenderer;
 import net.sarpreg.sarpsspells.entity.spells.sunlight_needle.SunlightNeedleRenderer;
 import net.sarpreg.sarpsspells.entity.spells.zoltraak.ZoltraakRenderer;
 import net.sarpreg.sarpsspells.particle.SculkParticle;
+import net.sarpreg.sarpsspells.particle.SoulFireParticle;
+import net.sarpreg.sarpsspells.particle.SoulfireSlashParticle;
 import net.sarpreg.sarpsspells.particle.SunsparkParticle;
 import net.sarpreg.sarpsspells.registries.SarpEntityRegistry;
+import net.sarpreg.sarpsspells.registries.SarpItemRegistry;
 import net.sarpreg.sarpsspells.registries.SarpMobEffectRegistry;
 import net.sarpreg.sarpsspells.registries.SarparticleRegistry;
 import net.sarpreg.sarpsspells.render.SChargeSpellLayer;
+import net.sarpreg.sarpsspells.render.SEnergySwirlLayer;
+import top.theillusivec4.curios.api.client.CuriosRendererRegistry;
 
+import static io.redspace.ironsspellbooks.render.EnergySwirlLayer.EVASION_TEXTURE;
 import static net.sarpreg.sarpsspells.effect.AscendanceEffect.ASCENDANCE_TEXTURE;
+import static net.sarpreg.sarpsspells.render.SEnergySwirlLayer.BARRIER_OF_SOULS_TEXTURE;
+import static net.sarpreg.sarpsspells.render.SEnergySwirlLayer.LAW_OF_CAUSALITY_TEXTURE;
 
 @EventBusSubscriber(modid = SarpsSpellsMod.MODID, bus = EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
 public class SClientSetup {
@@ -53,6 +75,10 @@ public class SClientSetup {
 
     @SubscribeEvent
     public static void onRegisterLayers(EntityRenderersEvent.RegisterLayerDefinitions event) {
+        LayerDefinition energyOverlayLayer = LayerDefinition.create(HumanoidModel.createMesh(new CubeDeformation(0.5F), 0.0F), 64, 64);
+        event.registerLayerDefinition(SEnergySwirlLayer.Vanilla.ENERGY_LAYER, () -> energyOverlayLayer);
+
+        event.registerLayerDefinition(DefendShieldModel.LAYER_LOCATION, DefendShieldModel::createBodyLayer);
        /* //LayerDefinition basicHumanLayer = LayerDefinition.create(HumanoidModel.createMesh(CubeDeformation.NONE, 0.0F), 64, 64);
 
         //See LayerDefinitions.createRoots
@@ -104,9 +130,11 @@ public class SClientSetup {
     private static void addLayerToPlayerSkin(EntityRenderersEvent.AddLayers event, String skinName) {
         EntityRenderer<? extends Player> render = event.getSkin(skinName);
         if (render instanceof LivingEntityRenderer livingRenderer) {
-            livingRenderer.addLayer(new EnergySwirlLayer.Vanilla(livingRenderer, ASCENDANCE_TEXTURE, SarpMobEffectRegistry.ASCENDANCE));
             livingRenderer.addLayer(new SChargeSpellLayer.Vanilla<>(livingRenderer));
+            livingRenderer.addLayer(new SEnergySwirlLayer.Vanilla(livingRenderer, BARRIER_OF_SOULS_TEXTURE, SarpMobEffectRegistry.BARRIER_OF_SOULS));
+            livingRenderer.addLayer(new SEnergySwirlLayer.Vanilla(livingRenderer, LAW_OF_CAUSALITY_TEXTURE, SarpMobEffectRegistry.LAW_OF_CAUSALITY));
         }
+
 
 
     /*.valu((entityType)->{
@@ -117,6 +145,8 @@ public class SClientSetup {
 //        EntityRenderer<? extends LivingEntity> genericRender = event.getRenderer()
         //EntityRenderer<? extends AbstractSpellCastingMob> renderer = event.getRenderer(EntityRegistry.PYROMANCER.get());
     }
+
+
 
     @SubscribeEvent
     public static void rendererRegister(EntityRenderersEvent.RegisterRenderers event) {
@@ -130,6 +160,9 @@ public class SClientSetup {
         event.registerEntityRenderer(SarpEntityRegistry.ZOLTRAAK.get(), ZoltraakRenderer::new);
         event.registerEntityRenderer(SarpEntityRegistry.ECHO_SHARD_PROJECTILE.get(), EchoShardRenderer::new);
         event.registerEntityRenderer(SarpEntityRegistry.SUMMONED_WARDEN.get(), WardenRenderer::new);
+        event.registerEntityRenderer(SarpEntityRegistry.SCULK_SOUL.get(), SculkSoulRenderer::new);
+        event.registerEntityRenderer(SarpEntityRegistry.SOULSPEAR.get(), SoulspearRenderer::new);
+        event.registerEntityRenderer(SarpEntityRegistry.DEFEND_SHIELD_ENTITY.get(), DefendShieldRenderer::new);
 
     }
 
@@ -137,10 +170,16 @@ public class SClientSetup {
     public static void registerParticles(RegisterParticleProvidersEvent event) {
         event.registerSpriteSet(SarparticleRegistry.SUNSPARK_PARTICLE.get(), SunsparkParticle.Provider::new);
         event.registerSpriteSet(SarparticleRegistry.SCULK_PARTICLE.get(), SculkParticle.Provider::new);
+        event.registerSpriteSet(SarparticleRegistry.SOULFIRE_SLASH_PARTICLE.get(), SoulfireSlashParticle.Provider::new);
+        event.registerSpriteSet(SarparticleRegistry.SOULFIRE_PARTICLE.get(), SoulFireParticle.Provider::new);
+        event.registerSpriteSet(SarparticleRegistry.BRIGHTSOUL_PARTICLE.get(), SoulFireParticle.Provider::new);
     }
 
     @SubscribeEvent
     public static void clientSetup(final FMLClientSetupEvent e) {
+
+        SarpItemRegistry.getSarpsItems().stream().filter(item -> item.get() instanceof SpellBook).forEach((item) -> CuriosRendererRegistry.register(item.get(), SpellBookCurioRenderer::new));
+
         //Item Properties
        /* e.enqueueWork(() -> {
             // Allow use of attack damage attribute in client spell tooltips

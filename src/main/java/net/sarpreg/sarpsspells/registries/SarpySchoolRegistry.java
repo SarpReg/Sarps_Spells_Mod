@@ -84,7 +84,9 @@ public class SarpySchoolRegistry extends SchoolRegistry {
             SarpttributeRegistry.SCULK_SPELL_POWER,
             SarpttributeRegistry.SCULK_MAGIC_RESIST,
             SoundRegistry.EVOCATION_CAST,
-            AASDamageTypes.SCULK_MAGIC
+            AASDamageTypes.SCULK_MAGIC,
+            false,
+            false
     ));
 
     public static final RegistryObject<SchoolType> COMBATART = registerSchool(new SchoolType(
@@ -94,7 +96,9 @@ public class SarpySchoolRegistry extends SchoolRegistry {
             SarpttributeRegistry.COMBATART_SPELL_POWER,
             SarpttributeRegistry.COMBATART_MAGIC_RESIST,
             SoundRegistry.SOULCALLER_TOLL_FAILURE,
-            DamageTypes.PLAYER_ATTACK
+            DamageTypes.PLAYER_ATTACK,
+            false,
+            false
     ));
 
     public static final RegistryObject<SchoolType> FIRE_COMBATART = registerSchool(new SchoolType(
@@ -104,7 +108,9 @@ public class SarpySchoolRegistry extends SchoolRegistry {
             AttributeRegistry.FIRE_SPELL_POWER,
             AttributeRegistry.FIRE_MAGIC_RESIST,
             SoundRegistry.FIRE_CAST,
-            ISSDamageTypes.FIRE_MAGIC
+            ISSDamageTypes.FIRE_MAGIC,
+            false,
+            false
     ));
 
     public static final RegistryObject<SchoolType> ICE_COMBATART = registerSchool(new SchoolType(
@@ -114,7 +120,9 @@ public class SarpySchoolRegistry extends SchoolRegistry {
             AttributeRegistry.ICE_SPELL_POWER,
             AttributeRegistry.ICE_MAGIC_RESIST,
             SoundRegistry.ICE_CAST,
-            ISSDamageTypes.ICE_MAGIC
+            ISSDamageTypes.ICE_MAGIC,
+            false,
+            false
     ));
 
     public static final RegistryObject<SchoolType> LIGHTNING_COMBATART = registerSchool(new SchoolType(
@@ -124,7 +132,9 @@ public class SarpySchoolRegistry extends SchoolRegistry {
             AttributeRegistry.LIGHTNING_SPELL_POWER,
             AttributeRegistry.LIGHTNING_MAGIC_RESIST,
             SoundRegistry.LIGHTNING_CAST,
-            ISSDamageTypes.LIGHTNING_MAGIC
+            ISSDamageTypes.LIGHTNING_MAGIC,
+            false,
+            false
     ));
 
     public static final RegistryObject<SchoolType> HOLY_COMBATART = registerSchool(new SchoolType(
@@ -134,7 +144,9 @@ public class SarpySchoolRegistry extends SchoolRegistry {
             AttributeRegistry.HOLY_SPELL_POWER,
             AttributeRegistry.HOLY_MAGIC_RESIST,
             SoundRegistry.HOLY_CAST,
-            ISSDamageTypes.HOLY_MAGIC
+            ISSDamageTypes.HOLY_MAGIC,
+            false,
+            false
     ));
 
     public static final RegistryObject<SchoolType> ENDER_COMBATART = registerSchool(new SchoolType(
@@ -144,7 +156,9 @@ public class SarpySchoolRegistry extends SchoolRegistry {
             AttributeRegistry.ENDER_SPELL_POWER,
             AttributeRegistry.ENDER_MAGIC_RESIST,
             SoundRegistry.ENDER_CAST,
-            ISSDamageTypes.ENDER_MAGIC
+            ISSDamageTypes.ENDER_MAGIC,
+            false,
+            false
     ));
 
     public static final RegistryObject<SchoolType> BLOOD_COMBATART = registerSchool(new SchoolType(
@@ -154,7 +168,10 @@ public class SarpySchoolRegistry extends SchoolRegistry {
             AttributeRegistry.BLOOD_SPELL_POWER,
             AttributeRegistry.BLOOD_MAGIC_RESIST,
             SoundRegistry.BLOOD_CAST,
-            ISSDamageTypes.BLOOD_MAGIC));
+            ISSDamageTypes.BLOOD_MAGIC,
+            false,
+            false
+    ));
 
     public static final RegistryObject<SchoolType> EVOCATION_COMBATART = registerSchool(new SchoolType(
             EVOCATION_COMBATART_RESOURCE,
@@ -163,7 +180,9 @@ public class SarpySchoolRegistry extends SchoolRegistry {
             AttributeRegistry.EVOCATION_SPELL_POWER,
             AttributeRegistry.EVOCATION_MAGIC_RESIST,
             SoundRegistry.EVOCATION_CAST,
-            ISSDamageTypes.EVOCATION_MAGIC
+            ISSDamageTypes.EVOCATION_MAGIC,
+            false,
+            false
     ));
 
     public static final RegistryObject<SchoolType> NATURE_COMBATART = registerSchool(new SchoolType(
@@ -173,7 +192,9 @@ public class SarpySchoolRegistry extends SchoolRegistry {
             AttributeRegistry.NATURE_SPELL_POWER,
             AttributeRegistry.NATURE_MAGIC_RESIST,
             SoundRegistry.NATURE_CAST,
-            ISSDamageTypes.NATURE_MAGIC
+            ISSDamageTypes.NATURE_MAGIC,
+            false,
+            false
     ));
 
     @Nullable

@@ -1,4 +1,7 @@
 {
+  "attribute.sarps_spells.sculk_spell_power": "Sculk Spell Power",
+  "attribute.sarps_spells.sculk_magic_resist": "Sculk Magic Resistance",
+
   "spell.sarps_spells.updraft": "Updraft",
   "spell.sarps_spells.updraft.guide": "Quickly launch yourself forward with strong winds, harmless to creatures.",
   "spell.sarps_spells.levitate": "Levitate",
@@ -6,9 +9,9 @@
   "spell.sarps_spells.emerging_tentacles": "Emerging Tentacles",
   "spell.sarps_spells.emerging_tentacles.guide": "Make tentacles of sculk come out of the ground, damaging anyone below them.",
   "spell.sarps_spells.sunlight_lance": "Sunlight Lance",
-  "spell.sarps_spells.sunlight_lance.guide": "Charge a lance made of sunlight and throw it, dealing high damage to an area. Higher levels of this spell summon sunlight needles alongside the lance.",
+  "spell.sarps_spells.sunlight_lance.guide": "Combination of holy and lightning magic created by Fused Sorcerers Oellum-Adhi.\n\nCharge a lance made of sunlight and throw it, dealing high damage to an area. Higher levels of this spell summon sunlight needles alongside the lance.",
   "spell.sarps_spells.sunlight_needle": "Sunlight Needle",
-  "spell.sarps_spells.sunlight_needle.guide": "Throw a needle made of sunlight, dealing damage to a small area.",
+  "spell.sarps_spells.sunlight_needle.guide": "Combination of holy and lightning magic created by Fused Sorcerers Oellum-Adhi.\n\nThrow a needle made of sunlight, dealing damage to a small area.",
   "spell.sarps_spells.holy_dagger_rain": "Holy Dagger Rain",
   "spell.sarps_spells.holy_dagger_rain.guide": "Summon holy daggers around the target, dealing continuous damage to an area.",
   "spell.sarps_spells.snowgrave": "Snowgrave",
@@ -23,12 +26,20 @@
   "spell.sarps_spells.mass_of_sculk.guide": "Lob forward a writhing mass of sculk. The mass will spread to the ground, dealing damage and blinding creatures in a small area. Spikes will erupt from the area shortly after, dealing more damage.",
   "spell.sarps_spells.echo_shard_throw": "Echo Shard",
   "spell.sarps_spells.echo_shard_throw.guide": "Send forth an echo shard. The echo shard will have a small, delayed blast one second after it hits either a block or an entity.",
-  "spell.sarps_spells.echo_shard_burst": "Shard Scattershot",
+  "spell.sarps_spells.echo_shard_burst": "Echo Scattershot",
   "spell.sarps_spells.echo_shard_burst.guide": "Send forth multiple echo shards. Each echo shard will have a small, delayed blast one second after it hits either a block or an entity. One shard will always aim at your crosshair.",
   "spell.sarps_spells.zoltraak": "Zoltraak",
   "spell.sarps_spells.zoltraak.guide": "Blast your target with concentrated mana, dealing normal damage to most but extra damage to mages.",
   "spell.sarps_spells.sound_stab": "Sonic Stab",
-  "spell.sarps_spells.sound_stab.guide": "Create a blade of sound and stab the ground, generating three sonic waves where the blade struck the ground. The initial wave is followed by two larger waves with two and five seconds of delay.",
+  "spell.sarps_spells.sound_stab.guide": "Create a blade of sound and stab the ground, generating three sonic waves where the blade struck the ground. The initial wave is followed by two larger waves with two and five seconds of delay respectively.",
+  "spell.sarps_spells.sound_blink": "Sonic Blink",
+  "spell.sarps_spells.sound_blink.guide": "Instantly appear at where you're looking. Recast to return back to your original position.",
+  "spell.sarps_spells.barrier_of_souls": "Barrier of Souls",
+  "spell.sarps_spells.barrier_of_souls.guide": "",
+  "spell.sarps_spells.soulfire_slash": "Soul Fire Slash",
+  "spell.sarps_spells.soulfire_slash.guide": "",
+  "spell.sarps_spells.soulspear": "Soulspear",
+  "spell.sarps_spells.soulspear.guide": "",
 
   "spell.sarps_spells.nihil": "Nihil",
   "spell.sarps_spells.nihil.guide": "Tres. Duo. Unus.",
@@ -37,6 +48,7 @@
 
   "entity.sarps_spells.sunlight_lance": "Sunlight Lance",
   "entity.sarps_spells.sculk_tendril": "Sculk Tendril",
+  "entity.sarps_spells.sculk_soul": "Sculk Soul",
 
   "school.sarps_spells.sculk": "Sculk",
   "school.sarps_spells.combatart": "Combat Art",
@@ -50,6 +62,11 @@
   "school.sarps_spells.evocation_combatart": "Combat Art (Evocation)",
 
   "effect.sarps_spells.updraft": "Updraft",
+  "effect.sarps_spells.barrier_of_souls": "Barrier of Souls",
+  "effect.sarps_spells.law_of_causality": "Law of Causality",
+  "effect.sarps_spells.soulsear": "Soulsear",
+
+  "tooltip.sarps_spells.barrier_of_souls_description": "Release souls when hit.",
 
   "ui.sarps_spells.tentaclecount": "${getCount(spellLevel, caster)} Tentacles",
   "ui.sarps_spells.aow": "This spell is only castable when imbued to an item.",
