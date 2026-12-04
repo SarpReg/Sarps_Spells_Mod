@@ -47,7 +47,7 @@ public class SunlightLanceProjectile extends AbstractMagicProjectile {
 
     @Override
     public float getSpeed() {
-        return 3f;
+        return 2.5f;
     }
 
     @Override
@@ -72,7 +72,7 @@ public class SunlightLanceProjectile extends AbstractMagicProjectile {
 
     @Override
     protected void onHitEntity(EntityHitResult entityHitResult) {
-        DamageSources.applyDamage(entityHitResult.getEntity(), damage, SarpySpellRegistry.SUNLIGHT_LANCE_SPELL.get().getDamageSource(this, getOwner()));
+        //DamageSources.applyDamage(entityHitResult.getEntity(), damage, SarpySpellRegistry.SUNLIGHT_LANCE_SPELL.get().getDamageSource(this, getOwner()));
 
     }
 

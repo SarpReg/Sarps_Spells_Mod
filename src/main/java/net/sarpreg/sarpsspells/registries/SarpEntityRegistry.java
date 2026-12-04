@@ -1,6 +1,7 @@
 package net.sarpreg.sarpsspells.registries;
 
 import io.redspace.ironsspellbooks.IronsSpellbooks;
+import io.redspace.ironsspellbooks.entity.spells.fire_arrow.FireArrowProjectile;
 import io.redspace.ironsspellbooks.entity.spells.shield.ShieldEntity;
 import io.redspace.ironsspellbooks.entity.spells.wall_of_fire.WallOfFireEntity;
 import io.redspace.ironsspellbooks.entity.spells.wisp.WispEntity;
@@ -13,6 +14,9 @@ import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.RegistryObject;
 import net.sarpreg.sarpsspells.SarpsSpellsMod;
 import net.sarpreg.sarpsspells.entity.mobs.SummonedWarden;
+import net.sarpreg.sarpsspells.entity.mobs.sculk_knight.SculkKnightEntity;
+import net.sarpreg.sarpsspells.entity.spells.angelic_arrow.AngelicArrowProjectile;
+import net.sarpreg.sarpsspells.entity.spells.angelic_arrow.AngelicArrowRenderer;
 import net.sarpreg.sarpsspells.entity.spells.defend_shield.DefendShieldEntity;
 import net.sarpreg.sarpsspells.entity.spells.echo_shard.EchoShardProjectile;
 import net.sarpreg.sarpsspells.entity.spells.sculk_mass.FieldOfDarkness;
@@ -106,11 +110,17 @@ public class SarpEntityRegistry {
                     .clientTrackingRange(64)
                     .build(ResourceLocation.fromNamespaceAndPath(SarpsSpellsMod.MODID, "defend_shield").toString()));
 
-    /*public static final RegistryObject<EntityType<SculkKnight>> SCULK_KNIGHT =
-            ENTITIES.register("sculk_knight", () -> EntityType.Builder.<SculkKnight>of(SculkKnight::new, MobCategory.MISC)
-                    .sized(.5f, .5f)
+    public static final RegistryObject<EntityType<SculkKnightEntity>> SCULK_KNIGHT =
+            ENTITIES.register("sculk_knight", () -> EntityType.Builder.<SculkKnightEntity>of(SculkKnightEntity::new, MobCategory.MONSTER)
+                    .sized(.85f, 2.7f)
                     .clientTrackingRange(64)
                     .build(ResourceLocation.fromNamespaceAndPath(SarpsSpellsMod.MODID, "sculk_knight").toString()));
-    */
+
+    public static final RegistryObject<EntityType<AngelicArrowProjectile>> ANGELIC_ARROW_PROJECTILE =
+            ENTITIES.register("angelic_arrow", () -> EntityType.Builder.<AngelicArrowProjectile>of(AngelicArrowProjectile::new, MobCategory.MISC)
+                    .sized(.8f, .8f)
+                    .clientTrackingRange(64)
+                    .build(ResourceLocation.fromNamespaceAndPath(SarpsSpellsMod.MODID, "angelic_arrow").toString()));
+
 }
 

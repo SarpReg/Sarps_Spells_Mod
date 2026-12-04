@@ -122,7 +122,7 @@ public class SoundBladeStabSpell extends AbstractSpell {
     @Override
     public void onCast(Level level, int spellLevel, LivingEntity entity, CastSource castSource, MagicData playerMagicData) {
         Vec3 pos = entity.position();
-        MagicManager.spawnParticles(level, ParticleTypes.SONIC_BOOM, pos.x(), pos.y() + entity.getBbHeight() / 2, pos.z(), 10, entity.getBbWidth() / 3, entity.getBbHeight() / 3, entity.getBbWidth() / 3, 0.1, false);
+        //MagicManager.spawnParticles(level, ParticleTypes.SONIC_BOOM, pos.x(), pos.y() + entity.getBbHeight() / 2, pos.z(), 10, entity.getBbWidth() / 3, entity.getBbHeight() / 3, entity.getBbWidth() / 3, 0.1, false);
         soundBlast(level, spellLevel, entity, castSource, playerMagicData, getRadius(spellLevel, entity) * 0.5f, pos, 1);
 
         new DelayedActionHandler().scheduleAction(40, () -> soundBlast(level, spellLevel, entity, castSource, playerMagicData, getRadius(spellLevel, entity) * 0.6f, pos, 2));

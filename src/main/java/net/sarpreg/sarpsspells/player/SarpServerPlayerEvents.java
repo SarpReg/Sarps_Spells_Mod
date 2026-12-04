@@ -157,14 +157,14 @@ public class SarpServerPlayerEvents {
     @SubscribeEvent
     public static void onBeforeDamageTaken(LivingDamageEvent event) {
         var livingEntity = event.getEntity();
-        if (event.getSource().is(ISSDamageTypes.BLOOD_MAGIC) && event.getSource().getEntity() instanceof LivingEntity livingAttacker) {
+        /*if (event.getSource().is(ISSDamageTypes.BLOOD_MAGIC) && event.getSource().getEntity() instanceof LivingEntity livingAttacker) {
             if (livingAttacker.getItemBySlot(EquipmentSlot.MAINHAND).is(SarpItemRegistry.SANGUINE_TRIDENT.get()) && (!(livingAttacker instanceof Player player) || !player.getCooldowns().isOnCooldown(SarpItemRegistry.SANGUINE_TRIDENT.get()))) {
                 OccultMarkEffect.addOccultMarkStack(livingEntity, livingAttacker);
 //                if (livingAttacker instanceof Player player) {
 //                    player.getCooldowns().addCooldown(ItemRegistry.INFERNAL_SORCERER_CHESTPLATE.get(), Utils.applyCooldownReduction(InfernalSorcererArmorItem.COOLDOWN_TICKS, player));
 //                }
             }
-        }
+        }*/
         if (livingEntity.hasEffect(SarpMobEffectRegistry.LAW_OF_CAUSALITY.get()) &&
                 (!event.getSource().is(DamageTypeTags.IS_FALL) && !event.getSource().is(DamageTypeTags.IS_DROWNING) &&
                  !event.getSource().is(DamageTypeTags.IS_FIRE) && !event.getSource().is(DamageTypeTags.IS_FREEZING))) {

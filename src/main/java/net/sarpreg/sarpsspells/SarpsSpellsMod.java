@@ -38,7 +38,6 @@ public class SarpsSpellsMod
 
         // Register the commonSetup method for modloading
         modEventBus.addListener(this::commonSetup);
-        modEventBus.addListener(SarpUpgradeOrbTypeRegistry::registerDatapackRegistries);
 
         // Register ourselves for server and other game events we are interested in
         MinecraftForge.EVENT_BUS.register(this);

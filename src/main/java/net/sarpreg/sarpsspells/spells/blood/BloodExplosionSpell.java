@@ -7,11 +7,14 @@ import io.redspace.ironsspellbooks.api.spells.AbstractSpell;
 import io.redspace.ironsspellbooks.api.spells.CastSource;
 import io.redspace.ironsspellbooks.api.spells.CastType;
 import io.redspace.ironsspellbooks.api.spells.SpellRarity;
+import io.redspace.ironsspellbooks.api.util.CameraShakeData;
+import io.redspace.ironsspellbooks.api.util.CameraShakeManager;
 import io.redspace.ironsspellbooks.api.util.RaycastBuilder;
 import io.redspace.ironsspellbooks.api.util.Utils;
 import io.redspace.ironsspellbooks.capabilities.magic.MagicManager;
 import io.redspace.ironsspellbooks.capabilities.magic.TargetEntityCastData;
 import io.redspace.ironsspellbooks.damage.DamageSources;
+import io.redspace.ironsspellbooks.particle.BlastwaveParticleOptions;
 import io.redspace.ironsspellbooks.util.ParticleHelper;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
@@ -21,12 +24,15 @@ import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.EntityHitResult;
+import net.minecraft.world.phys.Vec3;
 import net.sarpreg.sarpsspells.SarpsSpellsMod;
 import net.sarpreg.sarpsspells.util.SarparticleHelper;
 import org.jetbrains.annotations.Nullable;
+import org.joml.Vector3f;
 
 import java.util.List;
 import java.util.Optional;
@@ -99,12 +105,29 @@ public class BloodExplosionSpell extends AbstractSpell {
                 double z = target.getZ();
 
                 DamageSources.applyDamage(target, getDamage(spellLevel, entity), getDamageSource(entity));
-                MagicManager.spawnParticles(level, ParticleHelper.BLOOD, x, y + 1, z, 75, 0, .1, 0, 2, true);
+
                 MagicManager.spawnParticles(level, SarparticleHelper.BLOOD_FOG, x, y + 0.5f, z, 25, 0, 0, 0, .5, false);
+                MagicManager.spawnParticles(level, new BlastwaveParticleOptions(new Vector3f(0.4f, 0f, 0f), 4 * 1.02f), target.getX(), target.getY() + .15f, target.getZ(), 1, 0, 0, 0, 0, true);
+                MagicManager.spawnParticles(level, ParticleHelper.BLOOD, target.getX(), target.getY() + 1, target.getZ(), 180, .25, .25, .25, 0.7f + 4 * .1f, false);
+                CameraShakeManager.addCameraShake(new CameraShakeData(level, 30, target.position(), 4));
+
+                Vec3 start = entity.getBoundingBox().getCenter();
+                level.getEntities(target, target.getBoundingBox().inflate(4, 4, 4), (target2) -> !DamageSources.isFriendlyFireBetween(target2, target) && Utils.hasLineOfSight(level, target, target2, true)).forEach(target2 -> {
+                    if (target2 instanceof LivingEntity livingEntity && canHit(target, target2) && (target2 != entity) && livingEntity.distanceToSqr(target) < 4 * 4) {
+                        Vec3 dest = livingEntity.getBoundingBox().getCenter();
+
+                        MagicManager.spawnParticles(level, ParticleHelper.BLOOD, livingEntity.getX(), livingEntity.getY() + livingEntity.getBbHeight() / 2, livingEntity.getZ(), 40, livingEntity.getBbWidth() / 3, livingEntity.getBbHeight() / 3, livingEntity.getBbWidth() / 3, 0.1, false);
+                        DamageSources.applyDamage(target2, getDamage(spellLevel, entity) / 2, getDamageSource(entity));
+                    }
+                });
             }
         }
 
         super.onCast(level, spellLevel, entity, castSource, playerMagicData);
+    }
+
+    private boolean canHit(Entity owner, Entity target) {
+        return target != owner && target.isAlive() && target.isPickable() && !target.isSpectator();
     }
 
     @Nullable

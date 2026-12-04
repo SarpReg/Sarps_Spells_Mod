@@ -9,6 +9,7 @@ import io.redspace.ironsspellbooks.effect.MagicMobEffect;
 import io.redspace.ironsspellbooks.mixin.LivingEntityAccessor;
 import io.redspace.ironsspellbooks.particle.BlastwaveParticleOptions;
 import io.redspace.ironsspellbooks.particle.SparkParticleOptions;
+import io.redspace.ironsspellbooks.registries.SoundRegistry;
 import io.redspace.ironsspellbooks.util.ParticleHelper;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.sounds.SoundEvents;
@@ -51,8 +52,8 @@ public class UpdraftEffect extends MagicMobEffect implements ISyncedMobEffect {
 
             MagicManager.spawnParticles(level, ParticleTypes.POOF, x, y, z, 30, 0, 0, 0, 1, false);
             //MagicManager.spawnParticles(level, ParticleHelper.FOG_CAMPFIRE_SMOKE, x, y, z, 2, .08, .08, .08, 0.3, false);
-            MagicManager.spawnParticles(level, new BlastwaveParticleOptions(new Vector3f(.85f, .85f, .85f), 3), x, y + .15f, z, 1, 0, 0, 0, 0, true);
-            level.playSound(null, x, y, z, SoundEvents.GENERIC_EXPLODE, livingEntity.getSoundSource(), 2, 0.8f);
+            //MagicManager.spawnParticles(level, new BlastwaveParticleOptions(new Vector3f(.85f, .85f, .85f), 3), x, y + .15f, z, 1, 0, 0, 0, 0, true);
+            level.playSound(null, x, y, z, SoundRegistry.GUST_CAST.get(), livingEntity.getSoundSource(), 2, 0.6f);
             livingEntity.removeEffect(this);
         }
         livingEntity.fallDistance = 0;

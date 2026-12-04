@@ -25,6 +25,8 @@ public class SarpExtendedWeaponTier implements Tier, IronsWeaponTier {
 
     public static ExtendedWeaponTier HOLY_SUMMONED_MACE = new ExtendedWeaponTier(50, 8, -2.7f, 0, () -> Ingredient.of(Items.COMMAND_BLOCK), new AttributeContainer(AttributeRegistry.HOLY_SPELL_POWER, .05, AttributeModifier.Operation.MULTIPLY_BASE));
 
+    public static ExtendedWeaponTier SCULK_FLAMBERGE = new ExtendedWeaponTier(2546, 10, -2.7f, 8, /*BlockTags.INCORRECT_FOR_NETHERITE_TOOL,*/ () -> Ingredient.of(Items.NETHERITE_SCRAP), new AttributeContainer(()->Attributes.ARMOR, 2, AttributeModifier.Operation.ADDITION));
+
     int uses;
     float damage;
     float speed;

@@ -2,15 +2,14 @@ package net.sarpreg.sarpsspells.registries;
 
 import io.redspace.ironsspellbooks.api.registry.SpellRegistry;
 import io.redspace.ironsspellbooks.api.spells.AbstractSpell;
-import io.redspace.ironsspellbooks.spells.fire.SoulfireRaySpell;
-import io.redspace.ironsspellbooks.spells.lightning.ThunderStepSpell;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.registries.DeferredRegister;
 import net.sarpreg.sarpsspells.SarpsSpellsMod;
 import net.sarpreg.sarpsspells.spells.blood.BloodExplosionSpell;
-import net.sarpreg.sarpsspells.spells.blood.SanguinePorcupineSpell;
-import net.sarpreg.sarpsspells.spells.ender.DefendSpell;
+import net.sarpreg.sarpsspells.spells.blood.SanguineEruptionSpell;
+import net.sarpreg.sarpsspells.spells.evocation.GallopSpell;
 import net.sarpreg.sarpsspells.spells.evocation.SpectralArrowSpell;
+import net.sarpreg.sarpsspells.spells.evocation.UpdraftSpell;
 import net.sarpreg.sarpsspells.spells.evocation.ZoltraakSpell;
 import net.sarpreg.sarpsspells.spells.holy.*;
 import net.sarpreg.sarpsspells.spells.ice.SnowgraveSpell;
@@ -33,7 +32,6 @@ public class SarpySpellRegistry {
 
     // SPELL REGISTRY BELOW
 
-    //public static final Supplier<AbstractSpell> UPDRAFT_SPELL = registerSpell(new UpdraftSpell());
     //public static final Supplier<AbstractSpell> LEVITATE_SPELL = registerSpell(new LevitateSpell());
     //public static final Supplier<AbstractSpell> EMERGING_TENTACLES_SPELL = registerSpell(new EmergingTentaclesSpell());
     //public static final Supplier<AbstractSpell> HOLY_DAGGER_RAIN_SPELL = registerSpell(new OldHolyDaggerRainSpell());
@@ -46,19 +44,22 @@ public class SarpySpellRegistry {
 
     // BLOOD
     public static final Supplier<AbstractSpell> BLOOD_EXPLOSION_SPELL = registerSpell(new BloodExplosionSpell());
-    public static final Supplier<AbstractSpell> SANGUINE_PORCUPINE_SPELL = registerSpell(new SanguinePorcupineSpell());
+    //public static final Supplier<AbstractSpell> SANGUINE_ERUPTION_SPELL = registerSpell(new SanguineEruptionSpell());
 
     // ENDER
     //public static final Supplier<AbstractSpell> DEFEND_SPELL = registerSpell(new DefendSpell());
 
     // EVOCATION
-    public static final Supplier<AbstractSpell> ZOLTRAAK_SPELL = registerSpell(new ZoltraakSpell());
-    public static final Supplier<AbstractSpell> SPECTRAL_ARROW_SPELL = registerSpell(new SpectralArrowSpell());
+    public static final Supplier<AbstractSpell> UPDRAFT_SPELL = registerSpell(new UpdraftSpell());
+    //public static final Supplier<AbstractSpell> ZOLTRAAK_SPELL = registerSpell(new ZoltraakSpell());
+    //public static final Supplier<AbstractSpell> SPECTRAL_ARROW_SPELL = registerSpell(new SpectralArrowSpell());
+    //public static final Supplier<AbstractSpell> GALLOP_SPELL = registerSpell(new GallopSpell());
 
     // HOLY
     public static final Supplier<AbstractSpell> LAW_OF_CAUSALITY_SPELL = registerSpell(new LawOfCausalitySpell());
     public static final Supplier<AbstractSpell> SUNLIGHT_LANCE_SPELL = registerSpell(new SunlightLanceSpell());
     public static final Supplier<AbstractSpell> SUNLIGHT_NEEDLE_SPELL = registerSpell(new SunlightNeedleSpell());
+    //public static final Supplier<AbstractSpell> ANGELIC_ARROW_SPELL = registerSpell(new AngelicArrowSpell());
 
     // ICE
     public static final Supplier<AbstractSpell> SNOWGRAVE_SPELL = registerSpell(new SnowgraveSpell());
@@ -69,7 +70,7 @@ public class SarpySpellRegistry {
     public static final Supplier<AbstractSpell> MASS_OF_SCULK_SPELL = registerSpell(new MassOfSculkSpell());
     public static final Supplier<AbstractSpell> SHRIEK_SPELL = registerSpell(new ShriekSpell());
     public static final Supplier<AbstractSpell> SOUND_STAB_SPELL = registerSpell(new SoundBladeStabSpell());
-    public static final Supplier<AbstractSpell> SONIC_BLINK_SPELL = registerSpell(new SonicBlinkSpell());
+    //public static final Supplier<AbstractSpell> SONIC_BLINK_SPELL = registerSpell(new SonicBlinkSpell());
     //public static final Supplier<AbstractSpell> SUMMON_WARDEN_SPELL = registerSpell(new SummonWardenSpell());
     public static final Supplier<AbstractSpell> BARRIER_OF_SOULS_SPELL = registerSpell(new BarrierOfSoulsSpell());
     public static final Supplier<AbstractSpell> SOULFIRE_SLASH_SPELL = registerSpell(new SoulfireSlashSpell());
@@ -77,6 +78,6 @@ public class SarpySpellRegistry {
 
     // ASH OF WAR REGISTRY BELOW
 
-    public static final Supplier<AbstractSpell> LIONS_CLAW_COMBAT_ART = registerSpell(new LionsClawCombatArt());
-    public static final Supplier<AbstractSpell> NIHIL_COMBAT_ART = registerSpell(new NihilCombatArt());
+    //public static final Supplier<AbstractSpell> LIONS_CLAW_COMBAT_ART = registerSpell(new LionsClawCombatArt());
+    //public static final Supplier<AbstractSpell> NIHIL_COMBAT_ART = registerSpell(new NihilCombatArt());
 }

@@ -8,6 +8,7 @@ import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.registries.DeferredRegister;
+import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 import net.sarpreg.sarpsspells.SarpsSpellsMod;
 
@@ -15,7 +16,7 @@ import net.sarpreg.sarpsspells.SarpsSpellsMod;
 @Mod.EventBusSubscriber(modid = SarpsSpellsMod.MODID, bus = Mod.EventBusSubscriber.Bus.MOD)
 public class SarpttributeRegistry {
 
-    private static final DeferredRegister<Attribute> ATTRIBUTES = DeferredRegister.create(Registries.ATTRIBUTE, SarpsSpellsMod.MODID);
+    private static final DeferredRegister<Attribute> ATTRIBUTES = DeferredRegister.create(ForgeRegistries.ATTRIBUTES, SarpsSpellsMod.MODID);
 
     public static void register(IEventBus eventBus) {
         ATTRIBUTES.register(eventBus);

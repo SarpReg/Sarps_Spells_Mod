@@ -1,6 +1,7 @@
 package net.sarpreg.sarpsspells.registries;
 
 import io.redspace.ironsspellbooks.registries.CreativeTabRegistry;
+import io.redspace.ironsspellbooks.registries.ItemRegistry;
 import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
@@ -14,12 +15,15 @@ public class CreativeTabAdder {
         // Check if the event matches the existing tab you want to target
         if (event.getTabKey() == CreativeTabRegistry.MATERIALS_TAB.getKey()) {
             // Add your custom item to the tab
+
+            event.accept(SarpItemRegistry.SCULK_KNIGHT_SPAWN_EGG.get());
             event.accept(SarpItemRegistry.SCULK_UPGRADE_ORB.get());
             event.accept(SarpItemRegistry.SCULK_RUNE.get());
         }
 
         if (event.getTabKey() == CreativeTabRegistry.EQUIPMENT_TAB.getKey()) {
             // Add your custom item to the tab
+            event.accept(SarpItemRegistry.SCULK_FLAMBERGE.get());
             event.accept(SarpItemRegistry.SCULK_SPELL_BOOK.get());
             event.accept(SarpItemRegistry.SCULK_MAGE_HELMET.get());
             event.accept(SarpItemRegistry.SCULK_MAGE_CHESTPLATE.get());

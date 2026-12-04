@@ -1,0 +1,6 @@
+{
+  "amount": 0.05,
+  "attribute": "sarps_spells:sculk_spell_power",
+  "containerItem": "sarps_spells:sculk_upgrade_orb",
+  "operation": "MULTIPLY_BASE"
+}

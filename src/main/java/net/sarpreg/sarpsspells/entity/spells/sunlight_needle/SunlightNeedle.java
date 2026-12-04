@@ -98,8 +98,8 @@ public class SunlightNeedle extends AbstractMagicProjectile {
 
     @Override
     protected void onHitEntity(EntityHitResult entityHitResult) {
-        super.onHitEntity(entityHitResult);
-        DamageSources.applyDamage(entityHitResult.getEntity(), getDamage(), SarpySpellRegistry.SUNLIGHT_LANCE_SPELL.get().getDamageSource(this, getOwner()));
+        //super.onHitEntity(entityHitResult);
+        //DamageSources.applyDamage(entityHitResult.getEntity(), getDamage(), SarpySpellRegistry.SUNLIGHT_LANCE_SPELL.get().getDamageSource(this, getOwner()));
     }
 
     @Override

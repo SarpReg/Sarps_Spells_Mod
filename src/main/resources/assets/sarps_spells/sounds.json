@@ -118,5 +118,23 @@
     "sounds": [
       "sarps_spells:barrier_of_souls_cast"
     ]
+  },
+
+  "soulspear_prepare": {
+    "sounds": [
+      "sarps_spells:soulspear_prepare"
+    ]
+  },
+
+  "soulspear_cast": {
+    "sounds": [
+      "sarps_spells:soulspear_cast"
+    ]
+  },
+
+  "soulspear_land": {
+    "sounds": [
+      "sarps_spells:soulspear_land"
+    ]
   }
 }

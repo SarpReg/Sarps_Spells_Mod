@@ -1,14 +1,8 @@
 package net.sarpreg.sarpsspells.setup;
 
-import io.redspace.ironsspellbooks.entity.spells.shield.ShieldModel;
-import io.redspace.ironsspellbooks.entity.spells.shield.ShieldRenderer;
 import io.redspace.ironsspellbooks.entity.spells.thrown_spear.ThrownSpearRenderer;
 import io.redspace.ironsspellbooks.item.SpellBook;
-import io.redspace.ironsspellbooks.particle.FlameStrikeParticle;
 import io.redspace.ironsspellbooks.registries.EntityRegistry;
-import io.redspace.ironsspellbooks.registries.ItemRegistry;
-import io.redspace.ironsspellbooks.registries.MobEffectRegistry;
-import io.redspace.ironsspellbooks.registries.ParticleRegistry;
 import io.redspace.ironsspellbooks.render.*;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.model.geom.builders.CubeDeformation;
@@ -21,6 +15,8 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod.EventBusSubscriber;
 import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 import net.sarpreg.sarpsspells.SarpsSpellsMod;
+import net.sarpreg.sarpsspells.entity.mobs.sculk_knight.SculkKnightRenderer;
+import net.sarpreg.sarpsspells.entity.spells.angelic_arrow.AngelicArrowRenderer;
 import net.sarpreg.sarpsspells.entity.spells.defend_shield.DefendShieldModel;
 import net.sarpreg.sarpsspells.entity.spells.defend_shield.DefendShieldRenderer;
 import net.sarpreg.sarpsspells.entity.spells.echo_shard.EchoShardRenderer;
@@ -43,8 +39,6 @@ import net.sarpreg.sarpsspells.render.SChargeSpellLayer;
 import net.sarpreg.sarpsspells.render.SEnergySwirlLayer;
 import top.theillusivec4.curios.api.client.CuriosRendererRegistry;
 
-import static io.redspace.ironsspellbooks.render.EnergySwirlLayer.EVASION_TEXTURE;
-import static net.sarpreg.sarpsspells.effect.AscendanceEffect.ASCENDANCE_TEXTURE;
 import static net.sarpreg.sarpsspells.render.SEnergySwirlLayer.BARRIER_OF_SOULS_TEXTURE;
 import static net.sarpreg.sarpsspells.render.SEnergySwirlLayer.LAW_OF_CAUSALITY_TEXTURE;
 
@@ -155,6 +149,7 @@ public class SClientSetup {
         event.registerEntityRenderer(SarpEntityRegistry.SUNLIGHT_NEEDLE.get(), SunlightNeedleRenderer::new);
         event.registerEntityRenderer(SarpEntityRegistry.SCULK_SPIKE.get(), SculkSpikeRenderer::new);
         event.registerEntityRenderer(SarpEntityRegistry.SCULK_MASS.get(), SculkMassRenderer::new);
+        event.registerEntityRenderer(SarpEntityRegistry.SCULK_KNIGHT.get(), SculkKnightRenderer::new);
 
         event.registerEntityRenderer(SarpEntityRegistry.DARK_FIELD.get(), NoopRenderer::new);
         event.registerEntityRenderer(SarpEntityRegistry.ZOLTRAAK.get(), ZoltraakRenderer::new);
@@ -163,6 +158,7 @@ public class SClientSetup {
         event.registerEntityRenderer(SarpEntityRegistry.SCULK_SOUL.get(), SculkSoulRenderer::new);
         event.registerEntityRenderer(SarpEntityRegistry.SOULSPEAR.get(), SoulspearRenderer::new);
         event.registerEntityRenderer(SarpEntityRegistry.DEFEND_SHIELD_ENTITY.get(), DefendShieldRenderer::new);
+        event.registerEntityRenderer(SarpEntityRegistry.ANGELIC_ARROW_PROJECTILE.get(), AngelicArrowRenderer::new);
 
     }
 

@@ -20,10 +20,7 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
-import net.sarpreg.sarpsspells.registries.SarpEntityRegistry;
-import net.sarpreg.sarpsspells.registries.SarpMobEffectRegistry;
-import net.sarpreg.sarpsspells.registries.SarparticleRegistry;
-import net.sarpreg.sarpsspells.registries.SarpySpellRegistry;
+import net.sarpreg.sarpsspells.registries.*;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.Objects;
@@ -60,7 +57,7 @@ public class SoulspearProjectile extends AbstractMagicProjectile {
 
     public SoulspearProjectile(EntityType<? extends Projectile> pEntityType, Level pLevel) {
         super(pEntityType, pLevel);
-        this.setNoGravity(false);
+        this.setNoGravity(true);
     }
 
     public SoulspearProjectile(Level levelIn, LivingEntity shooter) {
@@ -92,7 +89,7 @@ public class SoulspearProjectile extends AbstractMagicProjectile {
         //irons_spellbooks.LOGGER.debug("Boom");
 
         if (!level().isClientSide) {
-            this.playSound(SoundEvents.WARDEN_SONIC_BOOM, 3, .65f);
+            this.playSound(SarpySoundRegistry.SOULSPEAR_LAND.get(), 2.3f, .85f);
 //            irons_spellbooks.LOGGER.debug("{}",pos);
 //            //Beam
 //            for (int i = 0; i < 40; i++) {

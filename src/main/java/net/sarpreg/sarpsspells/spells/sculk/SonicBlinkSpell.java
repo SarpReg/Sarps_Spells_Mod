@@ -98,12 +98,11 @@ public class SonicBlinkSpell extends AbstractSpell {
 
         if (dest == null) {
             dest = findTeleportLocation(level, entity, getDistance(spellLevel, entity));
-            Vec3 finalDest = dest;
-            soundRay(level, entity, entity.position(), finalDest);
+            soundRay(level, entity, entity.position(), dest);
             //new DelayedActionHandler().scheduleAction(16, () -> soundRay(level, entity, entity.position(), finalDest));
         }
 
-        PacketDistributor.sendToPlayersTrackingEntityAndSelf(entity, new TeleportParticlesPacket(entity.position(), dest));
+        //PacketDistributor.sendToPlayersTrackingEntityAndSelf(entity, new TeleportParticlesPacket(entity.position(), dest));
 
         if (entity.isPassenger()) {
             entity.stopRiding();
@@ -173,7 +172,7 @@ public class SonicBlinkSpell extends AbstractSpell {
                 double dx = Utils.random.nextDouble() * .1 * (Utils.random.nextBoolean() ? 1 : -1);
                 double dy = Utils.random.nextDouble() * .1 * (Utils.random.nextBoolean() ? 1 : -1);
                 double dz = Utils.random.nextDouble() * .1 * (Utils.random.nextBoolean() ? 1 : -1);
-                level.addParticle(ParticleTypes.PORTAL, true, x, y, z, dx, dy, dz);
+                level.addParticle(ParticleTypes.SCULK_CHARGE_POP, true, x, y, z, dx, dy, dz);
             }
         }
     }

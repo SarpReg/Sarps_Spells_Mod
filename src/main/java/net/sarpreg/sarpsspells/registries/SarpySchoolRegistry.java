@@ -1,6 +1,5 @@
 package net.sarpreg.sarpsspells.registries;
 
-import io.redspace.ironsspellbooks.IronsSpellbooks;
 import io.redspace.ironsspellbooks.api.registry.AttributeRegistry;
 import io.redspace.ironsspellbooks.api.registry.SchoolRegistry;
 import io.redspace.ironsspellbooks.api.spells.SchoolType;
@@ -8,26 +7,21 @@ import io.redspace.ironsspellbooks.damage.ISSDamageTypes;
 import io.redspace.ironsspellbooks.registries.SoundRegistry;
 import io.redspace.ironsspellbooks.util.ModTags;
 import net.minecraft.ChatFormatting;
-import net.minecraft.core.Registry;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.Style;
-import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.eventbus.api.IEventBus;
-import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.registries.DeferredRegister;
-import net.minecraftforge.registries.IForgeRegistry;
-import net.minecraftforge.registries.RegistryBuilder;
 import net.minecraftforge.registries.RegistryObject;
 import net.sarpreg.sarpsspells.SarpsSpellsMod;
 import net.sarpreg.sarpsspells.damage.AASDamageTypes;
+import net.sarpreg.sarpsspells.util.SarpModTags;
 
 import javax.annotation.Nullable;
 import java.util.List;
-import java.util.function.Supplier;
 
 public class SarpySchoolRegistry extends SchoolRegistry {
     private static final DeferredRegister<SchoolType> AAS_SCHOOLS = DeferredRegister.create(SCHOOL_REGISTRY_KEY, SarpsSpellsMod.MODID);
@@ -79,7 +73,7 @@ public class SarpySchoolRegistry extends SchoolRegistry {
 
     public static final RegistryObject<SchoolType> SCULK = registerSchool(new SchoolType(
             SCULK_RESOURCE,
-            net.sarpreg.sarpsspells.util.ModTags.SCULK_FOCUS,
+            SarpModTags.SCULK_FOCUS,
             Component.translatable("school.sarps_spells.sculk").withStyle(Style.EMPTY.withColor(0x15646f)),
             SarpttributeRegistry.SCULK_SPELL_POWER,
             SarpttributeRegistry.SCULK_MAGIC_RESIST,

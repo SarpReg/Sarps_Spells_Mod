@@ -20,6 +20,7 @@ import net.minecraft.world.level.Level;
 import net.sarpreg.sarpsspells.SarpsSpellsMod;
 import net.sarpreg.sarpsspells.entity.spells.soulspear.SoulspearProjectile;
 import net.sarpreg.sarpsspells.registries.SarpySchoolRegistry;
+import net.sarpreg.sarpsspells.registries.SarpySoundRegistry;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
@@ -47,7 +48,7 @@ public class SoulspearSpell extends AbstractSpell {
     public SoulspearSpell() {
         this.manaCostPerLevel = 30;
         this.baseSpellPower = 10;
-        this.spellPowerPerLevel = 2;
+        this.spellPowerPerLevel = 0;
         this.castTime = 20;
         this.baseManaCost = 60;
     }
@@ -85,12 +86,12 @@ public class SoulspearSpell extends AbstractSpell {
 
     @Override
     public Optional<SoundEvent> getCastStartSound() {
-        return Optional.of(SoundRegistry.LIGHTNING_LANCE_CAST.get());
+        return Optional.of(SarpySoundRegistry.SOULSPEAR_CHARGE.get());
     }
 
     @Override
     public Optional<SoundEvent> getCastFinishSound() {
-        return Optional.of(SoundRegistry.LIGHTNING_WOOSH_01.get());
+        return Optional.of(SarpySoundRegistry.SOULSPEAR_CAST.get());
     }
 
     @Override

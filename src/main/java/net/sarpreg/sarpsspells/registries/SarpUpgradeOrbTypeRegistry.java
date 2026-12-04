@@ -17,23 +17,16 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraftforge.registries.DataPackRegistryEvent;
 import net.sarpreg.sarpsspells.SarpsSpellsMod;
 
-public class SarpUpgradeOrbTypeRegistry extends UpgradeOrbTypeRegistry {
+import static io.redspace.ironsspellbooks.registries.UpgradeOrbTypeRegistry.UPGRADE_ORB_REGISTRY_KEY;
+
+public class SarpUpgradeOrbTypeRegistry {
     public static final ResourceKey<Registry<UpgradeOrbType>> UPGRADE_ORB_REGISTRY_KEY = ResourceKey.createRegistryKey(SarpsSpellsMod.id("upgrade_orb_type"));
-    public static final Codec<Holder<UpgradeOrbType>> UPGRADE_ORB_REGISTRY_CODEC = RegistryFixedCodec.create(UPGRADE_ORB_REGISTRY_KEY);
-//    public static final StreamCodec<RegistryFriendlyByteBuf, Holder<UpgradeOrbType>> UPGRADE_ORB_REGISTRY_STREAM_CODEC = ByteBufCodecs.holderRegistry(UPGRADE_ORB_REGISTRY_KEY);
-
-    public static Registry<UpgradeOrbType> upgradeTypeRegistry(RegistryAccess registryAccess) {
-        return registryAccess.registryOrThrow(UPGRADE_ORB_REGISTRY_KEY);
-    }
-
-    public static void registerDatapackRegistries(DataPackRegistryEvent.NewRegistry event) {
-        event.dataPackRegistry(UPGRADE_ORB_REGISTRY_KEY, UpgradeOrbType.CODEC, UpgradeOrbType.CODEC);
-    }
 
     public static ResourceKey<UpgradeOrbType> SCULK_SPELL_POWER = ResourceKey.create(UPGRADE_ORB_REGISTRY_KEY, SarpsSpellsMod.id("sculk_power"));
 
     public static void bootstrap(BootstapContext<UpgradeOrbType> bootstrap) {
         bootstrap.register(SCULK_SPELL_POWER,
-                new UpgradeOrbType(SarpttributeRegistry.SCULK_SPELL_POWER, 0.05, AttributeModifier.Operation.MULTIPLY_BASE, SarpItemRegistry.SCULK_UPGRADE_ORB));
+                new UpgradeOrbType(SarpttributeRegistry.SCULK_SPELL_POWER::get, 0.05,
+                        AttributeModifier.Operation.MULTIPLY_BASE, () -> SarpItemRegistry.SCULK_UPGRADE_ORB.get()));
     }
 }

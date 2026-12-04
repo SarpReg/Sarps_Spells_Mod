@@ -37,6 +37,9 @@ public class SarpySoundRegistry {
     public static RegistryObject<SoundEvent> SOUND_STAB_BLAST3 = registerSoundEvent("sound_stab_blast3");
     public static RegistryObject<SoundEvent> SONIC_BLINK = registerSoundEvent("sonic_blink");
     public static RegistryObject<SoundEvent> BARRIER_OF_SOULS_CAST = registerSoundEvent("barrier_of_souls_cast");
+    public static RegistryObject<SoundEvent> SOULSPEAR_CHARGE = registerSoundEvent("soulspear_prepare");
+    public static RegistryObject<SoundEvent> SOULSPEAR_LAND = registerSoundEvent("soulspear_land");
+    public static RegistryObject<SoundEvent> SOULSPEAR_CAST = registerSoundEvent("soulspear_cast");
 
 
     private static RegistryObject<SoundEvent> registerSoundEvent(String name) {

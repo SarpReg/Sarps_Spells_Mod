@@ -44,11 +44,11 @@ public class SChargeSpellLayer {
     }
 
     private static <T extends LivingEntity> void handleRender(PoseStack poseStack, MultiBufferSource bufferSource, int pPackedLight, T entity, String spellId, boolean offhand) {
-        if (spellId.equals(SarpySpellRegistry.SOUND_STAB_SPELL.get().getSpellId())) {
+        /*if (spellId.equals(SarpySpellRegistry.SOUND_STAB_SPELL.get().getSpellId())) {
             poseStack.translate((double) ((float) (offhand ? -1 : 1) / 32.0F) - .125, .5, 0);
             poseStack.mulPose(Axis.YP.rotationDegrees(180.0F));
             SoundBladeRenderer.renderModel(poseStack, bufferSource, 0);
-        } else if (spellId.equals(SarpySpellRegistry.SUNLIGHT_LANCE_SPELL.get().getSpellId())) {
+        } else*/ if (spellId.equals(SarpySpellRegistry.SUNLIGHT_LANCE_SPELL.get().getSpellId())) {
             poseStack.translate((double) ((float) (offhand ? -1 : 1) / 32.0F) - .125, .5, 0);
             poseStack.mulPose(Axis.YP.rotationDegrees(180.0F));
             SunlightLanceRenderer.renderModel(poseStack, bufferSource, entity.tickCount);
